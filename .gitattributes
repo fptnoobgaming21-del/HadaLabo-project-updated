@@ -1,0 +1,3 @@
+# Trang web chính là index.html; js/ là phần chạy kèm, models/ là dữ liệu 3D được tạo tự động.
+js/** linguist-detectable=false
+models/** linguist-generated=true linguist-detectable=false
