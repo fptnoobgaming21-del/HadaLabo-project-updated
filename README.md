@@ -89,3 +89,13 @@ Tên, logo và ảnh sản phẩm thuộc Rohto-Mentholatum Việt Nam, lấy t�
 ## Tìm kiếm và giọt nước
 - `js/search.js`: tìm không dấu, tiếng Anh, gõ sai. Thêm từ đồng nghĩa ở `SAME`.
 - Giọt nước ở giỏ hàng đầy dần tới mức miễn phí giao hàng (`FREE` trong `js/store.js`). Ở trang ghép chu trình, giọt đầy khi đủ 3 bước.
+
+## Ba giải pháp trong báo cáo nằm ở đâu
+
+| Giải pháp | Trên web | Sự kiện đo |
+|---|---|---|
+| 1. Website tư vấn, sàn chốt đơn | Nút "Mua trên Shopee chính hãng" ở trang sản phẩm, link có mã UTM | `shopee_click` |
+| 2. Trắc nghiệm chọn đúng sản phẩm | Trang "Tìm theo da", 4 câu, gợi ý 2 đến 3 món kèm lý do | `quiz_start`, `quiz_complete`, `quiz_add_set` |
+| 3. Nhắc mua lại | Trang "Đơn của tôi", lịch nhắc có link mở thẳng món đang dùng và mã `MUALAI15` | `reminder_set`, `reminder_return` |
+
+Số đếm xem ở trang "Quản lý đơn". Mã `DOAN10`, `MUALAI15` chỉ là mã thử nghiệm của đồ án. Tin nhắn mua lại trên Shopee phải gửi từ gian hàng, web không làm được.

@@ -17,7 +17,6 @@ a:hover{color:var(--brand-dark)}
 .nl:hover{text-decoration:underline}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cta:hover{background:var(--brand-dark)!important}
 .shop{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px 40px;align-items:start}
 .fbtn{display:none}
 .fbox label:hover{color:var(--brand)}
@@ -352,10 +351,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .plop .drop{animation:plop .55s cubic-bezier(.3,1.6,.5,1)}@keyframes plop{30%{transform:scale(1.22,.86)}60%{transform:scale(.92,1.1)}}
 .rise main,.rise .page,.rise .shead-in,.rise .duo{animation:rise .38s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .srp{animation:sr .25s cubic-bezier(.2,.8,.2,1)}@keyframes sr{from{opacity:0;transform:translateY(-16px)}}}
-/* nút chính: giọt nước loang khi rê chuột */
-.btn-primary.cta{position:relative;overflow:hidden;isolation:isolate}
-.btn-primary.cta::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:var(--brand-dark);transform:translate(-50%,0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.btn-primary.cta:not(:disabled):hover::before{transform:translate(-50%,-62%)}}
+/* ---------- Nút ----------
+   .buy: nút mua hàng, nước dâng lên khi rê chuột. Nút chính khác và nút phụ: đổi nền. Mọi nút lún nhẹ khi nhấn. */
+button,.lk,.sp-go{-webkit-tap-highlight-color:transparent}
+.btn-primary,.btn-secondary,.btn-card,.btn-glass,.step-btn,.step-btn-sm,.pillb,.ask{transition:background-color .2s,color .2s,border-color .2s,transform .14s cubic-bezier(.2,.8,.2,1)}
+.btn-primary.buy{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary.buy::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:var(--brand-dark);transform:translate(-50%,0);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){.btn-primary.buy:not(:disabled):hover::before{transform:translate(-50%,-62%)}
+.btn-primary:not(.buy):not(:disabled):hover{background:var(--brand-dark)!important;color:var(--white)}
+.btn-secondary:not(:disabled):hover,.btn-glass:hover,.step-btn:hover,.step-btn-sm:hover{background:var(--sky-chip)}
+.back-link:hover,.btn-link:hover{color:var(--brand-dark);text-decoration-thickness:2px}}
+button:not(:disabled):not(.hot):not(.pic):active,.lk:active,.sp-go:active{transform:scale(.97)}
+.btn-primary.buy:not(:disabled):active{background:var(--brand-dark)!important}
+@media (prefers-reduced-motion:reduce){button:not(:disabled):not(.hot):not(.pic):active,.lk:active,.sp-go:active{transform:none;opacity:.82}.btn-primary.buy::before{transition:none}}
+.lk,.sp-go{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;padding:0 24px;text-decoration:none}.sp-go:hover{color:var(--brand)}.lk{color:var(--white)}
+.res-i{background:var(--white);border-radius:12px;padding:12px;display:flex;gap:14px;align-items:flex-start}
+.why{margin:0;font-size:15px;line-height:1.45;color:var(--ink-soft)}.why strong{color:var(--ink)}
+.gp-l{display:grid;grid-template-columns:1fr auto 48px;gap:12px;align-items:center}.gp-l code{font-size:14px;color:var(--ink-soft)}.gp-l strong{text-align:right}
 
 /* ---------- Khung tìm kiếm ---------- */
 .srp{position:fixed;z-index:21;top:0;left:0;right:0;max-height:100dvh;overflow-y:auto;background:var(--white);border-radius:0 0 28px 28px;padding:22px max(24px,calc(50vw - 480px)) 28px;display:flex;flex-direction:column;gap:14px}

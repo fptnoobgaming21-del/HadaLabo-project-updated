@@ -131,6 +131,11 @@ const GUIDE = [
     steps: [['rm-gel', 'Bắt đầu với gel rửa mặt dịu', 'Không xà phòng, không sulfate, nhưng có tinh dầu phong lữ. Thử ở vùng nhỏ trước, dùng ổn rồi mới thêm món tiếp theo.'], ['nd-kho', 'Thêm nước dưỡng không menthol', 'Bảng thành phần của chai này không có menthol, camphor hay cồn khô.'], ['kem-am', 'Kết thúc bằng kem dưỡng ẩm', 'Da đang dùng thuốc trị mụn thường bị khô, nên đừng bỏ bước dưỡng.']] }
 ];
 /* Tinh dầu cũng tạo mùi. Hãng ghi "không hương liệu" mà bảng thành phần có tinh dầu thì nói rõ cho khách */
+const QZ = ['skin', 'need', 'own', 'bud'];
+/* Giải pháp 1: dẫn đúng món trên gian hàng Shopee chính hãng. Mã UTM để gian hàng biết khách đến từ web */
+const SHOPEE = (p) => 'https://shopee.vn/' + (p.sh ? 'product/95753434/' + p.sh : 'hadalabo.officialstore') + '?utm_source=web_nhom&utm_medium=referral&utm_campaign=gp1_website_tu_van&utm_content=' + p.id;
+/* Giải pháp 3: mã thử nghiệm cho khách mua lại, dùng khi mở từ lịch nhắc hoặc đã có đơn trên trình duyệt này */
+const RE = { code: 'MUALAI15', rate: .15 };
 const OILS = [['pelargonium', 'phong lữ'], ['lavandula', 'oải hương'], ['mentha', 'bạc hà'], ['eucalyptus', 'khuynh diệp'], ['helichrysum', 'cúc bất tử'], ['pogostemon', 'hoắc hương'], ['ocimum', 'húng quế']];
 const OILT = (p) => {
   const m = (p.inci || '').match(CHK[4][1]); if (!m) return ''; const o = OILS.find((x) => x[0] === m[1].toLowerCase()), n = 'tinh dầu' + (o ? ' ' + o[1] : '');
@@ -140,13 +145,13 @@ class Store extends View {
   constructor(props) {
     super(props);
     const d = new Date();
-    this.state = { sr: false, srv: '', cp: 0, tab: '', md: 0, dr: false, ch: false, chv: '', msgs: [], nudge: false, hush: false, bk: Object.keys(LS('cart', {})).length > 0, gift: false, gmsg: '', bad2: false, hl: 0, lid: false, tn: 0, pg: '', cart: LS('cart', {}), ord: LS('ord', []), ev: LS('ev', {}), rev: LS('rev', []), qty: 1, form: { name: '', phone: '', addr: '', city: '', note: '' }, bad: {}, pay: 'qr', vc: '', toast: '', draft: {}, view: null, shot: 0, zoom: '', spin: 0, adv: -1, fs: NONE, fo: false, sort: 'pick', q: '', more: false, set: null, skin: LS('skin', 'kho'), prof: !!LS('skin', null), preg: false, bp: { 1: 'rm-am', 2: 'nd-kho', 4: 'kem-am' }, need: 'am', own: 'none', pv: {}, gd: 0, sa: false, low: false, bud: 2, ing: 'ha', rid: 'nd-kho', gap: 45, copied: false,
+    this.state = { sr: false, srv: '', cp: 0, tab: '', md: 0, dr: false, ch: false, chv: '', msgs: [], nudge: false, hush: false, bk: Object.keys(LS('cart', {})).length > 0, gift: false, gmsg: '', bad2: false, reb: '', hl: 0, lid: false, tn: 0, pg: '', cart: LS('cart', {}), ord: LS('ord', []), ev: LS('ev', {}), rev: LS('rev', []), qty: 1, form: { name: '', phone: '', addr: '', city: '', note: '' }, bad: {}, pay: 'qr', vc: '', toast: '', draft: {}, view: null, shot: 0, zoom: '', spin: 0, adv: -1, fs: NONE, fo: false, sort: 'pick', q: '', more: false, set: null, skin: LS('skin', 'kho'), prof: !!LS('skin', null), preg: false, bp: { 1: 'rm-am', 2: 'nd-kho', 4: 'kem-am' }, need: 'am', own: 'none', pv: {}, gd: 0, sa: false, low: false, bud: 2, ing: 'ha', rid: 'nd-kho', gap: 45, copied: false,
       rdate: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') };
   }
   /* Mỗi trang, mỗi món có đường dẫn riêng để chia sẻ và để nút Quay lại hoạt động */
   route() { const s = this.state; return s.pg ? '#/' + ROUTES[s.pg] : s.view ? '#/mon/' + s.view : ''; }
   read() {
-    const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p[0] === 'mon' && D[p[1]]) return { pg: '', view: p[1], shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0, qty: 1 };
+    const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p[0] === 'mon' && D[p[1]]) return { ...(p[2] === 'nhac' ? { reb: p[1], vc: RE.code } : {}), pg: '', view: p[1], shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0, qty: 1 };
     const pg = Object.keys(ROUTES).find((k) => ROUTES[k] === p[0]) || ''; return { pg: (pg === 'done' || pg === 'gate') && !this.state.ord.length ? '' : pg, view: null };
   }
   draw() {
@@ -161,6 +166,7 @@ class Store extends View {
   head() {
     const s = this.state; document.title = (s.pg ? TITLES[s.pg] : s.view ? D[s.view].name : 'Chọn đúng sản phẩm cho da') + ' | Hada Labo';
     document.documentElement.style.overflow = s.dr || s.sr ? 'hidden' : ''; const at = s.pg + '|' + (s.view || ''); if (this.at !== undefined && at !== this.at && !this.held) { const e = document.getElementById('app'); e.classList.remove('rise'); void e.offsetWidth; e.classList.add('rise'); } this.at = at; if (s.dr && !this.wasDr) { this.ret = document.activeElement; const x = document.getElementById('dr-x'); if (x) x.focus(); } if (!s.dr && this.wasDr && this.ret && this.ret.isConnected) this.ret.focus({ preventScroll: true }); this.wasDr = s.dr;
+    if (s.reb && s.reb !== this.wasReb) { this.wasReb = s.reb; this.track('reminder_return', { id: s.reb }); }
     TOUCH.sync(); const tt = this.totals(), full = tt.sub > 0 && tt.sub - tt.off >= FREE, bn = s.pg === 'build' ? new Set(BROW.map(([k]) => s.bp[k]).filter(Boolean)).size >= 3 : null;
     if (full && this.wasFull === false) setTimeout(() => this.splash(['#gio .drop', '.drawer .drop', '.panel .drop']), this.flown > Date.now() ? this.flown - Date.now() + 350 : 350); this.wasFull = full;
     if (bn && this.wasB === false) setTimeout(() => this.splash(['.bsum .drop']), 350); this.wasB = bn;
@@ -186,19 +192,25 @@ class Store extends View {
       open: () => { this.grab(id); this.track('view_item', { id }); this.setState({ pg: '', from: this.state.pg || (this.state.view ? this.state.from : ''), toast: '', qty: 1, view: id, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }); this.morph(id); } };
   }
   look(on) { return { on, bg: on ? 'var(--brand)' : 'var(--white)', fg: on ? 'var(--white)' : 'var(--ink)', bd: on ? 'var(--brand)' : 'var(--field)' }; }
-  opts(list, key, extra) { return list.map(([id, label]) => ({ id, label, ...this.look(this.state[key] === id), pick: () => { if (key === 'skin') SV('skin', id); this.setState({ [key]: id, copied: false, ...(extra || {}) }); } })); }
+  opts(list, key, extra) { return list.map(([id, label]) => ({ id, label, ...this.look(this.state[key] === id), pick: () => { if (key === 'skin') SV('skin', id); if (QZ.includes(key)) this.quizStep(key); if (key === 'gap') this.remN = 0; this.setState({ [key]: id, copied: false, ...(extra || {}) }); } })); }
+  /* Đo giải pháp 2: bắt đầu khi chọn câu đầu tiên, làm xong khi đã chạm cả bốn câu hoặc thêm bộ gợi ý vào giỏ */
+  quizStep(key) { const q = this.qz || (this.qz = new Set()); if (!q.size) this.track('quiz_start'); q.add(key); if (key === 'all') QZ.forEach((x) => q.add(x)); if (QZ.every((x) => q.has(x)) && !this.qzOk) { this.qzOk = true; this.track('quiz_complete'); } }
   result() {
     const s = this.state, need = s.skin === 'mun' ? 'mun' : s.need, nd = s.skin === 'dau' ? 'nd-dau' : 'nd-kho';
-    const low = { am: [nd, 'rm-am', 'kem-am', 'tt-am'], sang: ['nd-sang', 'kem-sang', 'rm-sang', 'tt-sang'], lao: ['nd-lao', 'kem-lao', 'rm-lao', 'tt-am'], mun: ['nd-mun', 'gel-mun', 'rm-mun', 'tt-mun'] };
-    const mid = { am: [nd, 'rm-am', 'kem-am', 'tt-am', 'se-am'], sang: ['se-sang', 'rm-sang', nd, 'tt-sang', 'kem-sang'], lao: ['se-lao', 'rm-lao', 'tt-am', nd, 'kem-am'], mun: ['se-mun', 'rm-mun', 'tt-mun', 'nd-mun', 'gel-mun'] };
-    const full = { am: ['tt-am', 'rm-am', nd, 'se-am', 'kem-am'], sang: ROUTE.sang, lao: ['tt-am', 'rm-lao', nd, 'se-lao', 'kem-am'], mun: ROUTE.mun };
-    const set = [low, mid, full][s.bud - 1][need], max = [350, 700, 99999][s.bud - 1];
-    const skip = { none: [], rm: [1], nd: [2, 4], se: [3] }[s.own];
-    let sum = 0; const got = [];
-    set.forEach((id) => { const p = D[id]; if (!skip.includes(p.step) && !(s.preg && RET.includes(id)) && sum + p.price <= max) { got.push(id); sum += p.price; } });
+    const mini = s.skin === 'dau' ? 'nd-dau100' : 'nd-kho100', kem = s.skin === 'dau' ? 'gel-mun' : 'kem-am', rl = s.preg ? 'rm-am' : 'rm-lao';
+    const low = { am: [nd, 'rm-am', 'kem-am', mini, 'tt-am'], sang: ['nd-sang', 'kem-sang', 'rm-sang', mini, 'tt-sang'], lao: ['nd-lao', 'kem-lao', rl, mini, 'tt-am'], mun: ['nd-mun', 'gel-mun', 'rm-mun', mini, 'tt-mun'] };
+    const mid = { am: [nd, 'rm-am', kem, 'se-am', 'tt-am'], sang: ['se-sang', 'rm-sang', nd, 'kem-sang', 'tt-sang'], lao: ['se-lao', rl, nd, mini, kem, 'tt-am'], mun: ['se-mun', 'rm-mun', 'nd-mun', mini, 'gel-mun', 'tt-mun'] };
+    const full = { am: ['tt-am', 'rm-am', nd, 'se-am', kem], sang: ROUTE.sang, lao: ['tt-am', rl, nd, 'se-lao', kem], mun: ROUTE.mun };
+    const skip = { none: [], rm: [1], nd: [2, 4], se: [3] }[s.own], set = [low, mid, full][s.bud - 1][need].filter((id) => !skip.includes(D[id].step) && !(s.preg && RET.includes(id)));
+    /* hai mức đầu: chọn bộ 2 đến 3 món, mỗi bước một món, vừa ngân sách, ưu tiên món đứng trước trong danh sách */
+    let got = set; if (s.bud < 3) {
+      const max = s.bud === 1 ? 350 : 700; let best = -1; got = [];
+      for (let m = 1; m < 1 << set.length; m++) { const l = set.filter((_, n) => m >> n & 1), sum = l.reduce((a, id) => a + D[id].price, 0); if (l.length > 3 || sum > max || new Set(l.map((id) => D[id].step)).size < l.length) continue; const v = (l.length > 1 ? 100 : 0) + l.reduce((a, id) => a + set.length - set.indexOf(id), 0); if (v > best) { best = v; got = l; } }
+    }
+    got = got.slice();
     got.sort((a, b) => D[a].step - D[b].step);
     const why = { am: 'Da thiếu nước cần làm sạch dịu nhẹ rồi cấp ẩm ngay.', sang: 'Ưu tiên món có hoạt chất làm mờ thâm, sau đó đến làm sạch và cấp ẩm.', lao: 'Ưu tiên món có Retinol và Niacinamide, đi cùng cấp ẩm để giảm khô. Không xếp chồng nhiều món Retinol.', mun: 'Da mụn, nhạy cảm nên dùng dòng riêng và làm dịu da trước khi xử lý vấn đề khác.' }[need];
-    return { title: 'Cho ' + { kho: 'da thường, khô', dau: 'da dầu', mun: 'da mụn, nhạy cảm' }[s.skin] + ': ' + got.length + ' món', why, warn: this.warn(got), ...this.deal(got), items: got.map((id) => this.card(id)) };
+    return { title: 'Cho ' + { kho: 'da thường, khô', dau: 'da dầu', mun: 'da mụn, nhạy cảm' }[s.skin] + ': ' + got.length + ' món', why, warn: this.warn(got), ...this.deal(got), items: got.map((id) => ({ ...this.card(id), whyT: 'Dành cho ' + D[id].fit + '. ' + D[id].points[0] + '.' })) };
   }
   shipLeft(x) { return x >= FREE ? 'Đơn này được miễn phí giao hàng.' : 'Thêm ' + this.vnd(FREE - x) + ' nữa để được miễn phí giao hàng.'; }
   calc(list) {
@@ -306,7 +318,7 @@ class Store extends View {
     this.flown = Date.now() + 640; return 640;
   }
   go(pg) { this.setState({ pg, toast: '', dr: false, bk: false, ...(pg !== 'build' && this.state.ch && innerWidth < 960 ? { ch: false } : {}) }); this.top('dau'); }
-  totals() { const s = this.state, sub = Object.keys(s.cart).reduce((a, i) => a + D[i].price * 1000 * s.cart[i], 0), code = s.vc.trim().toUpperCase() === 'DOAN10', c3 = this.calc(Object.keys(s.cart).map((i) => [i, s.cart[i]])), set3 = c3.off > 0, off = set3 ? c3.off : code ? Math.round(sub * 0.1) : 0, ship = sub - off >= FREE || !sub ? 0 : SHIP; return { sub, off, ship, code, set3, steps: c3.steps, total: sub - off + ship }; }
+  totals() { const s = this.state, sub = Object.keys(s.cart).reduce((a, i) => a + D[i].price * 1000 * s.cart[i], 0), vc = s.vc.trim().toUpperCase(), late = vc === RE.code, rate = vc === 'DOAN10' ? .1 : late && (s.reb || s.ord.length) ? RE.rate : 0, code = rate > 0, c3 = this.calc(Object.keys(s.cart).map((i) => [i, s.cart[i]])), set3 = c3.off > 0, off = set3 ? c3.off : code ? Math.round(sub * rate) : 0, ship = sub - off >= FREE || !sub ? 0 : SHIP; return { sub, off, ship, code, late, vc, set3, steps: c3.steps, total: sub - off + ship }; }
   saveOrd(f) { this.setState((s) => { const ord = f(s.ord); SV('ord', ord); return { ord }; }); }
   place() {
     const s = this.state, F = s.form, bad = {}, ph = F.phone.replace(/[\s.-]/g, '');
@@ -319,7 +331,7 @@ class Store extends View {
     if (!Object.keys(s.cart).length) return this.go('cart');
     const t = this.totals(), d = new Date(), two = (x) => String(x).padStart(2, '0');
     const o = { id: 'HL' + String(d.getFullYear()).slice(2) + two(d.getMonth() + 1) + two(d.getDate()) + '-' + String(Math.floor(1000 + Math.random() * 9000)), day: two(d.getDate()) + '/' + two(d.getMonth() + 1) + '/' + d.getFullYear(), name: F.name.trim(), phone: ph, to: F.addr.trim() + ', ' + F.city.trim() + (F.note.trim() ? ' (' + F.note.trim() + ')' : ''), pay: s.pay, items: Object.entries(s.cart), total: t.total, st: 0, paid: 0, gift: s.gift ? s.gmsg.trim() : '', eta: this.eta() };
-    this.saveOrd((l) => [o].concat(l)); this.track('purchase', { transaction_id: o.id, value: t.total, currency: 'VND' }); this.setCart((c) => Object.keys(c).forEach((k) => { c[k] = 0; })); this.setState({ vc: '', gift: false, gmsg: '', bad2: false }); this.go(s.pay === 'vi' || s.pay === 'the' ? 'gate' : 'done');
+    this.saveOrd((l) => [o].concat(l)); this.track('purchase', { transaction_id: o.id, value: t.total, currency: 'VND' }); this.setCart((c) => Object.keys(c).forEach((k) => { c[k] = 0; })); this.setState({ vc: '', reb: '', gift: false, gmsg: '', bad2: false }); this.go(s.pay === 'vi' || s.pay === 'the' ? 'gate' : 'done');
   }
   shop(cur) {
     const s = this.state, ids = Object.keys(s.cart).filter((i) => D[i]), t = this.totals(), n = ids.reduce((a, i) => a + s.cart[i], 0);
@@ -336,16 +348,17 @@ class Store extends View {
       goCart: () => this.go('cart'), goTrack: () => this.go('track'), goAdmin: () => this.go('admin'), goShop: () => this.goAll(), goPay: () => { this.track('begin_checkout', { value: t.total }); this.go('pay'); },
       lines: ids.map((i) => ({ ...this.card(i), n: s.cart[i], sumT: this.vnd(D[i].price * 1000 * s.cart[i]), up: () => this.setCart((c) => { c[i] += 1; }), dn: () => this.setCart((c) => { c[i] -= 1; }), rm: () => this.setCart((c) => { c[i] = 0; }) })),
       cartWarn: this.warn(ids), sug: sg ? { on: true, ...sg, addq: () => this.add([sg.id], 1, true) } : { on: false },
-      sum: { total: this.vnd(t.total), n: n || '', dy: (46 - 42 * Math.min(1, n ? Math.max(.12, (t.sub - t.off) / FREE) : 0)).toFixed(1), offOn: t.off > 0, offT: this.vnd(t.off), rows: [{ k: n + ' món', v: this.vnd(t.sub) }].concat(t.off ? [{ k: t.set3 ? 'Mua từ 3 bước, giảm 20%' : 'Mã DOAN10', v: '−' + this.vnd(t.off) }] : []).concat([{ k: 'Phí giao hàng', v: t.ship ? this.vnd(t.ship) : 'Miễn phí' }]), deal: t.set3 ? 'Đã giảm 20% cho cả đơn.' : t.steps ? 'Thêm ' + (3 - t.steps) + ' bước chăm da khác nữa, cả đơn giảm 20%.' : '', hint: this.shipLeft(t.sub - t.off), pct: String(Math.min(100, Math.round((t.sub - t.off) / FREE * 100))), barC: t.ship ? 'var(--brand)' : 'var(--care)' },
+      sum: { total: this.vnd(t.total), n: n || '', dy: (46 - 42 * Math.min(1, n ? Math.max(.12, (t.sub - t.off) / FREE) : 0)).toFixed(1), offOn: t.off > 0, offT: this.vnd(t.off), rows: [{ k: n + ' món', v: this.vnd(t.sub) }].concat(t.off ? [{ k: t.set3 ? 'Mua từ 3 bước, giảm 20%' : 'Mã ' + t.vc, v: '−' + this.vnd(t.off) }] : []).concat([{ k: 'Phí giao hàng', v: t.ship ? this.vnd(t.ship) : 'Miễn phí' }]), deal: t.set3 ? 'Đã giảm 20% cho cả đơn.' : t.steps ? 'Thêm ' + (3 - t.steps) + ' bước chăm da khác nữa, cả đơn giảm 20%.' : '', hint: this.shipLeft(t.sub - t.off), pct: String(Math.min(100, Math.round((t.sub - t.off) / FREE * 100))), barC: t.ship ? 'var(--brand)' : 'var(--care)' },
       f: F, pays: PAYS.map(([k, a, b, tag]) => ({ t: a, d: b, tag, [k]: true, on: s.pay === k, pick: () => { this.setState({ pay: k }); this.track('add_payment_info', { payment_type: k }); } })), eta: this.eta(), tinh: TINH.map((v) => ({ v })), placeS: { qr: 'Đặt và quét mã', cod: 'Đặt hàng', vi: 'Đặt và mở ví', the: 'Đặt và trả thẻ' }[s.pay],
       again: s.ord[0] && !s.form.addr ? { on: true, t: 'Dùng địa chỉ lần trước', use: () => { const o = s.ord[0], m = o.to.replace(/ \(.*\)$/, ''), i = m.lastIndexOf(', '); this.setState((q) => ({ bad: {}, form: { ...q.form, name: o.name, phone: o.phone, addr: m.slice(0, i), city: m.slice(i + 2) } })); } } : { on: false },
       gift: { on: s.gift, v: s.gmsg, tog: () => this.setState({ gift: !s.gift }), set: (e) => this.setState({ gmsg: e.target.value }) },
       dr: { on: s.dr, t: n ? 'Giỏ của bạn' : 'Giỏ hàng', open: () => this.setState({ dr: true, bk: false }), off: () => this.setState({ dr: false }), start: () => { this.setState({ dr: false, pg: '', view: null }); this.top('hom-nay'); } },
       back: { on: s.bk && n > 0 && !s.pg && !s.view, t: 'Giỏ của bạn vẫn còn đây, ' + n + ' món.', go: () => this.go('pay'), off: () => this.setState({ bk: false }) },
       ...this.after(), ...this.along(),
-      vc: { v: s.vc, set: (e) => this.setState({ vc: e.target.value }), msg: !s.vc.trim() ? '' : t.code ? (t.set3 ? 'Đơn đã giảm 20%, không cộng thêm mã.' : 'Đã giảm 10%.') : 'Mã này không dùng được.' }, place: () => this.place(), placeL: { qr: 'Đặt hàng và quét mã, ', cod: 'Đặt hàng, ', vi: 'Đặt hàng và mở ví, ', the: 'Đặt hàng và trả thẻ, ' }[s.pay] + this.vnd(t.total),
+      vc: { v: s.vc, set: (e) => this.setState({ vc: e.target.value }), msg: !s.vc.trim() ? '' : t.code ? (t.set3 ? 'Đơn đã giảm 20%, không cộng thêm mã.' : t.late ? 'Đã giảm 15% cho khách mua lại.' : 'Đã giảm 10%.') : t.late ? 'Mã này dành cho khách đã mua hoặc mở từ lịch nhắc.' : 'Mã này không dùng được.' }, place: () => this.place(), placeL: { qr: 'Đặt hàng và quét mã, ', cod: 'Đặt hàng, ', vi: 'Đặt hàng và mở ví, ', the: 'Đặt hàng và trả thẻ, ' }[s.pay] + this.vnd(t.total),
       orders, noOrd: !orders.length, last: orders[0] || {}, toast: { on: !!s.toast, t: s.toast },
       stats: [{ k: 'Đơn đang có', v: String(good.length) }, { k: 'Doanh thu', v: this.vnd(good.reduce((a, o) => a + o.total, 0)) }, { k: 'Giá trị trung bình mỗi đơn', v: good.length ? this.vnd(Math.round(good.reduce((a, o) => a + o.total, 0) / good.length)) : '0 ₫' }, { k: 'Đơn đã hủy', v: String(s.ord.length - good.length) }],
+      gps: [['1. Bấm sang Shopee', 'shopee_click'], ['2. Bắt đầu trắc nghiệm', 'quiz_start'], ['2. Làm xong trắc nghiệm', 'quiz_complete'], ['2. Thêm bộ gợi ý vào giỏ', 'quiz_add_set'], ['3. Đặt lịch nhắc mua lại', 'reminder_set'], ['3. Quay lại từ lịch nhắc', 'reminder_return']].map(([k, e]) => ({ k, e, n: String(s.ev[e] || 0) })),
       funnel: EVN.map(([k, l]) => ({ k: l, n: String(s.ev[k] || 0), w: ((s.ev[k] || 0) / mx * 100).toFixed(1) + '%' })),
       ownMany: s.rev.filter((q) => q.p === cur.id).length > 1, ownSort: () => this.setState({ low: !s.low }), ownSortL: s.low ? 'Xem mới nhất trước' : 'Xem điểm thấp trước',
       own: s.rev.filter((q) => q.p === cur.id).sort((a, b) => s.low ? a.n - b.n : 0).map((q) => ({ pic: q.pic || '', star: q.n, skin: q.skin.toLowerCase(), text: q.text || 'Không để lại lời nhận xét.', day: q.day })),
@@ -462,12 +475,12 @@ class Store extends View {
       moods: MOODS.map(([t], i) => ({ t, sy: '#sy-' + ['khokhao', 'xin', 'mun', 'nhan', 'batdau'][i], on: i === s.md, pick: () => { this.setState({ md: i }); this.track('select_mood', { mood: MOODS[i][1] }); } })), mood: this.mood(), ch: this.chat(),
       shead: (() => { const k = s.fs.need.length === 1 ? s.fs.need[0] : '', x = HEADS[k] || HEADS['']; return { t: x[0], p: x[1], img: 'images/scenes/' + x[2] + '.jpg', bg: x[3] }; })(),
       quick: [['', 'Tất cả'], ['am', 'Thiếu ẩm'], ['sang', 'Thâm, xỉn màu'], ['mun', 'Mụn'], ['lao', 'Nếp nhăn']].map(([k, t]) => ({ t, sy: '#sy-' + ({ am: 'am', sang: 'sang', mun: 'mun', lao: 'chac' }[k] || 'gop'), on: k ? s.fs.need.length === 1 && s.fs.need[0] === k : !s.fs.need.length, go: () => this.setState({ more: false, fs: { ...s.fs, need: k ? [k] : [] } }) })), tops: TOPS.map((i) => this.card(i)), goAll: () => this.jump('all', {}),
-      goQuiz: () => this.go('find'), pFind: s.pg === 'find', sr: this.finder(), pBuild: s.pg === 'build', goBuild: () => this.go('build'), bd: this.builder(), preg: { on: s.preg, set: () => this.setState({ preg: !s.preg }) }, pShop: s.pg === 'shop', pLearn: s.pg === 'learn',
+      goQuiz: () => this.go('find'), goRem: () => { const o = s.ord[0], id = o && o.items[0] && o.items[0][0]; if (id) this.setState({ rid: id }); this.go('track'); this.top('mua-lai'); }, pFind: s.pg === 'find', sr: this.finder(), pBuild: s.pg === 'build', goBuild: () => this.go('build'), bd: this.builder(), preg: { on: s.preg, set: () => this.setState({ preg: !s.preg }) }, pShop: s.pg === 'shop', pLearn: s.pg === 'learn',
       nav: [['shop', 'Sản phẩm', () => this.jump('all', {})], ['find', 'Tìm theo da', () => this.go('find')], ['build', 'Ghép chu trình', () => this.go('build')], ['learn', 'Hướng dẫn', () => this.go('learn')], ['track', 'Đơn của tôi', () => this.go('track')]].map(([k, t, go]) => ({ t, go, on: !!k && s.pg === k ? 'page' : 'false', w: k && s.pg === k ? 700 : 500 })),
       gds: GUIDE.map((g, i) => ({ ...g, img: TEX[g.tex][2], ...this.look(s.gd === i), open: () => { this.setState({ gd: i }); this.go('learn'); } })), gd: this.guide(),
       setLess: !s.sa, setAll: () => this.setState({ sa: true }),
       copyLabel: s.copied ? 'Đã chép' : 'Chép kết quả',
-      addRes: () => this.add(res.items.map((p) => p.id)),
+      addRes: () => { this.quizStep('all'); this.track('quiz_add_set', { items: res.items.map((p) => p.id) }); this.add(res.items.map((p) => p.id)); },
       copy: () => { const t = res.title + '\n' + res.items.map((p) => p.name + ', ' + p.priceT).join('\n'); try { navigator.clipboard.writeText(t).then(() => this.setState({ copied: true }), () => {}); } catch (e) {} },
       sets: (s.sa ? SETS : [SETS[0], SETS[1], SETS[4]]).map((x) => { const on = s.set === x.id; return { ...x, tint: TINT[x.need], still: 'images/scenes/' + x.id + '.jpg', imgs: x.items.map((i) => D[i].src), ...this.deal(x.items), ...(D[x.items[0]].step === 7 ? { saveT: '' } : {}), on, bg: on ? 'var(--brand)' : 'var(--white)', fg: on ? 'var(--white)' : 'var(--brand)', add: () => this.add(x.items), cta: on ? 'Đóng lại' : 'Xem từng món', pick: () => { this.setState({ set: on ? null : x.id }); if (!on) this.top('bo-mo'); } }; }),
       setOpen: !!so, setItems: so ? so.items.map((i) => this.card(i)) : [],
@@ -482,12 +495,12 @@ class Store extends View {
       all: ORDER.map((id) => this.card(id)),
       ings: this.opts(Object.keys(INGS).map((k) => [k, INGS[k][0]]), 'ing'),
       ing: { name: g[1], what: g[2], fit: g[3], care: g[4], find: () => this.jump('all', { q: g[5] }) },
-      rem: { id: s.rid, date: s.rdate, setId: (e) => this.setState({ rid: e.target.value }), setDate: (e) => this.setState({ rdate: e.target.value }), gaps: this.opts([[30, 'Sau 30 ngày'], [45, 'Sau 45 ngày'], [60, 'Sau 60 ngày']], 'gap'), when: String(base.getDate()).padStart(2, '0') + '/' + String(base.getMonth() + 1).padStart(2, '0') + '/' + base.getFullYear(), add: () => { this.add([s.rid], 1, true); this.go('cart'); },
-        cal: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mua lại ' + rp.name) + '&dates=' + ymd(base) + '/' + ymd(nx) },
+      rem: { code: RE.code, id: s.rid, date: s.rdate, setId: (e) => this.setState({ rid: e.target.value }), setDate: (e) => this.setState({ rdate: e.target.value }), gaps: this.opts([[30, 'Sau 30 ngày'], [45, 'Sau 45 ngày'], [60, 'Sau 60 ngày']], 'gap'), when: String(base.getDate()).padStart(2, '0') + '/' + String(base.getMonth() + 1).padStart(2, '0') + '/' + base.getFullYear(), add: () => { this.add([s.rid], 1, true); this.go('cart'); },
+        cal: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mua lại ' + rp.name) + '&dates=' + ymd(base) + '/' + ymd(nx) + '&details=' + encodeURIComponent('Mở đúng món đang dùng: ' + location.href.split('#')[0] + '#/mon/' + rp.id + '/nhac\nMã ' + RE.code + ' giảm 15%, mã thử nghiệm của đồ án.'), set: () => this.track('reminder_set', { id: s.rid, days: s.gap }) },
       textures: TEX.map(([id, texName, tex]) => ({ ...this.card(id), texName, tex, feel: FEELS[id] })),
       cmp: { heads: [cur, al], rows: [['Giá', cur.priceT, al.priceT], ['Giá theo dung tích', unit || 'Chưa có', this.unit(al) || 'Chưa có'], ['Hợp với', cur.fit, al.fit], ['Khi dùng', cur.when, al.when], ['Điểm chính', cur.points[0], al.points[0]]].map(([k, a, b]) => ({ k, a, b })) },
       cur: { ...cur, ...this.gallery(cur), eta: this.eta(), ...this.info(cur), tch: this.feel(cur), ask: () => this.openChat(), whenL: low(cur.when), care0: cur.care[0], unit, siteU: cur.site ? 'https://hadalabo.com.vn/san-pham/' + cur.site + '/' : 'https://hadalabo.com.vn/san-pham/', revLabel: 'Xem trên trang hãng',
-        build: () => { this.setState((q) => ({ view: null, bp: cur.step < 6 && cur.price ? { ...q.bp, [cur.step]: cur.id } : q.bp })); this.go('build'); }, hasFact: !!cur.inci, oil: OILT(cur), facts: this.facts(cur), proof: SMALL.includes(cur.id) ? 'Hãng công bố hiệu quả sau 7 ngày, một phần dựa trên khảo sát ý kiến 22 người. Kết quả tùy da.' : 'Công dụng là công bố của hãng, kết quả tùy da.',
+        build: () => { this.setState((q) => ({ view: null, bp: cur.step < 6 && cur.price ? { ...q.bp, [cur.step]: cur.id } : q.bp })); this.go('build'); }, spU: SHOPEE(cur), spT: cur.sh ? 'Mua trên Shopee chính hãng' : 'Mở gian hàng Shopee chính hãng', spGo: () => this.track('shopee_click', { id: cur.id }), re: s.reb === cur.id, reT: 'Đến lúc mua lại rồi. Mã ' + RE.code + ' giảm 15% đã điền sẵn ở bước đặt hàng. Đây là mã thử nghiệm của đồ án.', hasFact: !!cur.inci, oil: OILT(cur), facts: this.facts(cur), proof: SMALL.includes(cur.id) ? 'Hãng công bố hiệu quả sau 7 ngày, một phần dựa trên khảo sát ý kiến 22 người. Kết quả tùy da.' : 'Công dụng là công bố của hãng, kết quả tùy da.',
         priceNote: cur.price ? 'Đã gồm thuế. Phí giao 16.500 ₫, miễn phí từ 300.000 ₫. Đổi trả trong 30 ngày.' : 'Sản phẩm này chưa mở bán vì chưa có giá niêm yết.',
         hasVar: vs.length > 1, vars: vs.map((i) => ({ label: (i.startsWith('rf') ? 'Túi refill ' : '') + D[i].size, sub: D[i].price ? this.money(D[i].price) : 'Chưa mở bán', on: i === cur.id, bd: i === cur.id ? 'var(--brand)' : 'var(--field)', bg: i === cur.id ? 'var(--sky)' : 'var(--white)', open: () => this.setState({ view: i, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }) })),
         inciT: cur.inci || 'Trang gốc chưa hiển thị bảng thành phần cho sản phẩm này. Hãy xem trên bao bì hoặc hỏi gian hàng chính hãng trước khi mua.',

@@ -48,7 +48,7 @@
 <div class="camp-bar"><div class="camp-in">
 <div class="camp-tabs" role="group" aria-label="Chọn chiến dịch"><x-each list="camp.tabs" as="o"><button type="button" class="camp-tab" onClick="{{ o.go }}" aria-pressed="{{ o.on }}"><span class="camp-i" data-style="background: {{ o.tint }}"><img class="img-fit" src="{{ o.img }}" alt=""></span><span class="camp-l">{{ o.t }}</span></button></x-each></div>
 <div class="camp-buy"><div style="min-width: 0"><h1 class="camp-n">{{ camp.name }}</h1><p class="m0"><strong>{{ camp.priceT }}</strong> <span class="muted">{{ camp.sub }}</span></p></div>
-<button class="btn-primary cta" type="button" onClick="{{ camp.add }}" style="min-height: 54px; padding: 0 28px; font-size: 17px; flex: none">{{ camp.cta }}</button></div>
+<button class="btn-primary cta buy" type="button" onClick="{{ camp.add }}" style="min-height: 54px; padding: 0 28px; font-size: 17px; flex: none">{{ camp.cta }}</button></div>
 </div></div>
 </section>
 
@@ -70,7 +70,7 @@
 <p class="mood-say">{{ mood.say }}</p>
 <p class="mood-do">{{ mood.act }}</p>
 <div class="mood-buy"><p class="m0"><span class="mood-price">{{ mood.payT }}</span><span class="mood-save">{{ mood.saveT }}</span></p>
-<button class="btn-primary cta" type="button" onClick="{{ mood.add }}" style="min-height: 56px; padding: 0 28px; font-size: 17px">{{ mood.cta }}</button></div>
+<button class="btn-primary cta buy" type="button" onClick="{{ mood.add }}" style="min-height: 56px; padding: 0 28px; font-size: 17px">{{ mood.cta }}</button></div>
 <button class="btn-link" type="button" onClick="{{ mood.ask }}" style="min-height: 44px; padding: 0; align-self: flex-start">Chưa chắc, hỏi trước đã</button>
 </div>
 </article>
@@ -109,7 +109,7 @@
 <h2 class="hero-h">{{ hero.h }}</h2>
 <p class="hero-p">{{ hero.name }}, {{ hero.size }}. {{ hero.p1 }}.</p>
 <div class="hero-act">
-<button class="btn-primary cta" type="button" onClick="{{ hero.add }}" disabled="{{ hero.no }}" style="font-size: 17px; min-height: 56px; padding: 0 30px">{{ hero.buy }}</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ hero.add }}" disabled="{{ hero.no }}" style="font-size: 17px; min-height: 56px; padding: 0 30px">{{ hero.buy }}</button>
 <button class="btn-link" type="button" onClick="{{ hero.open }}" style="color: var(--ink); font-weight: 600; min-height: 48px; padding: 0">Xem kỹ chai này</button>
 </div>
 </div>
@@ -157,7 +157,7 @@
 <p style="margin: 6px 0 0; color: var(--ink-soft)">{{ res.why }}</p>
 </div>
 <x-each list="res.items" as="p">
-<div style="background: var(--white); border-radius: 12px; padding: 12px; display: flex; gap: 14px; align-items: center">
+<div class="res-i">
 <div style="width: 84px; height: 92px; flex: none; border-radius: 12px; padding: 8px; box-sizing: border-box" data-style="background: {{ p.tint }}"><img class="img-fit" src="{{ p.img }}" alt=""></div>
 <div style="flex: 1 1 0; min-width: 0">
 <p style="margin: 0; font-size: 14px; color: var(--brand); font-weight: 500">{{ p.when }}</p>
@@ -165,8 +165,9 @@
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px">
 <span class="bold">{{ p.priceT }}</span>
 <button type="button" onClick="{{ p.add }}" style="font: inherit; font-weight: 600; color: var(--brand); background: none; border: 0; padding: 10px 0; cursor: pointer">{{ p.addL }}</button>
-<button type="button" onClick="{{ p.open }}" style="font: inherit; color: var(--brand); background: none; border: 0; padding: 10px 0; text-decoration: underline; cursor: pointer">Vì sao hợp</button>
+<button type="button" onClick="{{ p.open }}" style="font: inherit; color: var(--brand); background: none; border: 0; padding: 10px 0; text-decoration: underline; cursor: pointer">Xem chi tiết</button>
 </div>
+<p class="why"><strong>Vì sao hợp:</strong> {{ p.whyT }}</p>
 </div>
 </div>
 </x-each>
@@ -174,7 +175,7 @@
 <x-each list="res.warn" as="x"><p class="note" role="note">{{ x }}</p></x-each>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px">
 <p class="m0"><span style="font-size: 18px; font-weight: 700">Tổng: {{ res.payT }}</span><span style="display: block; font-size: 14px">{{ res.saveT }}</span></p>
-<button class="btn-primary cta" type="button" onClick="{{ addRes }}" style="min-height: 48px; padding: 0 20px">Thêm cả chu trình vào giỏ</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ addRes }}" style="min-height: 48px; padding: 0 20px">Thêm cả chu trình vào giỏ</button>
 <button type="button" onClick="{{ copy }}" style="font: inherit; font-weight: 600; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--brand); background: var(--white); color: var(--brand); cursor: pointer">{{ copyLabel }}</button>
 </div>
 </div>
@@ -203,9 +204,9 @@
 <p style="margin: 0; border-top: 1px solid var(--line); padding-top: 10px; font-size: 24px; font-weight: 700">{{ bd.payT }}</p>
 <p style="margin: 0; font-size: 15px; font-weight: 600">{{ bd.saveT }}</p>
 <x-each list="bd.warn" as="x"><p class="note" role="note">{{ x }}</p></x-each>
-<button class="btn-primary cta" type="button" onClick="{{ bd.add }}" disabled="{{ bd.none }}" style="min-height: 54px; font-size: 17px" data-style="background: {{ bd.btn }}">Thêm chu trình vào giỏ</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ bd.add }}" disabled="{{ bd.none }}" style="min-height: 54px; font-size: 17px" data-style="background: {{ bd.btn }}">Thêm chu trình vào giỏ</button>
 </div></div>
-<div class="mbar"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><p style="margin: 0; font-size: 14px; line-height: 1.35">{{ bd.title }}<span style="display: block; font-size: 18px; font-weight: 700">{{ bd.payT }}</span></p><button class="btn-primary cta" type="button" onClick="{{ bd.add }}" disabled="{{ bd.none }}" style="min-height: 48px; padding: 0 20px" data-style="background: {{ bd.btn }}">Thêm vào giỏ</button></div></div>
+<div class="mbar"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><p style="margin: 0; font-size: 14px; line-height: 1.35">{{ bd.title }}<span style="display: block; font-size: 18px; font-weight: 700">{{ bd.payT }}</span></p><button class="btn-primary cta buy" type="button" onClick="{{ bd.add }}" disabled="{{ bd.none }}" style="min-height: 48px; padding: 0 20px" data-style="background: {{ bd.btn }}">Thêm vào giỏ</button></div></div>
 </div>
 </div>
 </x-if>
@@ -229,7 +230,7 @@
 <p style="margin: 6px 0 0; background: var(--warn-bg); border-radius: 12px; padding: 12px 16px">{{ gd.warn }}</p>
 <p style="margin: 14px 0 0; font-size: 14px; color: var(--ink-soft)">Cách chăm da dựa theo <a href="{{ gd.src }}" target="_blank" rel="noopener">Viện Da liễu Hoa Kỳ (AAD)</a>. Sản phẩm do nhóm chọn, AAD không khuyên dùng Hada Labo.</p>
 </div>
-<div class="panel"><h3 class="panel-title">Cả ba bước</h3><p style="margin: 0; font-size: 24px; font-weight: 700">{{ gd.payT }}</p><p class="text-sm">{{ gd.saveT }}</p><p class="text-note">{{ gd.shipT }}</p><button class="btn-primary cta" type="button" onClick="{{ gd.addAll }}" style="min-height: 52px; font-size: 17px">Thêm cả ba vào giỏ</button></div>
+<div class="panel"><h3 class="panel-title">Cả ba bước</h3><p style="margin: 0; font-size: 24px; font-weight: 700">{{ gd.payT }}</p><p class="text-sm">{{ gd.saveT }}</p><p class="text-note">{{ gd.shipT }}</p><button class="btn-primary cta buy" type="button" onClick="{{ gd.addAll }}" style="min-height: 52px; font-size: 17px">Thêm cả ba vào giỏ</button></div>
 </div>
 </section>
 <section id="thanh-phan" style="background: var(--sky)">
@@ -413,13 +414,16 @@
 </div>
 </x-if>
 <div style="border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 12px">
+<x-if test="cur.re"><p class="note" role="status">{{ cur.reT }}</p></x-if>
 <p style="margin: 0; font-size: 28px; font-weight: 700">{{ cur.priceT }} <span style="font-size: 15px; font-weight: 400; color: var(--ink-soft)">{{ cur.unit }}</span></p>
 <p class="text-note">{{ cur.priceNote }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <div class="stepper"><button class="step-btn" type="button" onClick="{{ qty.dn }}" aria-label="Giảm số lượng">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{ qty.n }}</span><button class="step-btn" type="button" onClick="{{ qty.up }}" aria-label="Tăng số lượng">+</button></div>
-<button class="btn-primary cta" type="button" onClick="{{ qty.add }}" disabled="{{ cur.no }}" style="flex: 2 1 230px; font-size: 17px; min-height: 53px" data-style="background: {{ cur.addBg }}">{{ qty.addL }}</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ qty.add }}" disabled="{{ cur.no }}" style="flex: 2 1 230px; font-size: 17px; min-height: 53px" data-style="background: {{ cur.addBg }}">{{ qty.addL }}</button>
 <button class="btn-secondary" type="button" onClick="{{ qty.now }}" disabled="{{ cur.no }}" style="flex: 1 1 110px; font-size: 17px; min-height: 53px">Mua ngay</button>
 </div>
+<a class="btn-secondary sp-go" href="{{ cur.spU }}" target="_blank" rel="noopener" onClick="{{ cur.spGo }}">{{ cur.spT }}</a>
+<p class="text-note">Shopee là gian hàng thật của Hada Labo, giá có thể khác. Đơn trên website này là đơn thử.</p>
 <p class="eta">{{ cur.eta }}</p>
 <button class="ask" type="button" onClick="{{ cur.ask }}"><strong>Phân vân?</strong> Hỏi nhanh về món này</button>
 <p style="margin: 0; font-size: 15px">Mua từ 3 bước khác nhau, cả đơn giảm 20%. Mua lẻ dùng mã <strong>DOAN10</strong> giảm 10%.</p>
@@ -521,7 +525,7 @@
 <details style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 44px; padding: 16px 0"><summary style="font-weight: 600; font-size: 18px">Bảng thành phần đầy đủ</summary><p style="margin: 12px 0 0; font-size: 15px; max-width: 70em">{{ cur.inciT }}</p></details>
 <div class="bar"><div style="display: flex; align-items: center; justify-content: space-between; gap: 14px">
 <p style="margin: 0; min-width: 0; font-size: 14px; line-height: 1.35">{{ cur.long }}</p>
-<button class="btn-primary cta" type="button" onClick="{{ qty.add }}" disabled="{{ cur.no }}" style="flex: none; min-height: 48px; padding: 0 18px" data-style="background: {{ cur.addBg }}">{{ qty.addL }}</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ qty.add }}" disabled="{{ cur.no }}" style="flex: none; min-height: 48px; padding: 0 18px" data-style="background: {{ cur.addBg }}">{{ qty.addL }}</button>
 </div></div>
 </div>
 </x-if>
@@ -547,7 +551,7 @@
 <p style="margin: 0; font-size: 15px">{{ sum.deal }}</p>
 <x-each list="sum.rows" as="x"><p class="spread"><span>{{ x.k }}</span><span style="font-weight: 600">{{ x.v }}</span></p></x-each>
 <p class="total"><span>Cần trả</span><span>{{ sum.total }}</span></p>
-<button class="btn-primary cta" type="button" onClick="{{ goPay }}" style="min-height: 54px; font-size: 17px; margin-top: 6px">Đặt hàng</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ goPay }}" style="min-height: 54px; font-size: 17px; margin-top: 6px">Đặt hàng</button>
 <button type="button" onClick="{{ goShop }}" style="font: inherit; min-height: 44px; color: var(--brand); background: none; border: 0; text-decoration: underline; cursor: pointer">Mua thêm</button>
 </div></div></x-if>
 <section style="margin-top: 72px"><h2 class="block-title">{{ duoT }}</h2><div class="four" style="margin-top: 20px"><x-each list="duoL" as="p"><article class="col"><button class="pic shot" type="button" onClick="{{ p.open }}" aria-label="{{ p.name }}" data-style="background-color: {{ p.tint }}"><img class="img-fit-block" src="{{ p.img }}" alt=""></button><p style="margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--brand)">{{ p.stepT }}</p><h3 class="card-title" style="flex-grow: 1">{{ p.name }}, {{ p.size }}</h3><button class="btn-card" type="button" onClick="{{ p.add }}">Thêm<span class="lng"> vào giỏ</span>, {{ p.priceT }}</button></article></x-each></div></section>
@@ -583,10 +587,10 @@
 <x-each list="sum.rows" as="x"><p class="spread"><span>{{ x.k }}</span><span style="font-weight: 600">{{ x.v }}</span></p></x-each>
 <p class="total"><span>Cần trả</span><span>{{ sum.total }}</span></p>
 <p class="eta">{{ eta }}</p>
-<button class="btn-primary cta" type="button" onClick="{{ place }}" style="min-height: 58px; font-size: 18px">{{ placeL }}</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ place }}" style="min-height: 58px; font-size: 18px">{{ placeL }}</button>
 <ul class="calm"><li>Không cần tạo tài khoản</li><li>Mở kiểm tra trước khi nhận</li><li>Đổi trả miễn phí trong 30 ngày, kể cả khi đổi ý</li></ul>
 </div></div>
-<div class="mbar"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><p style="margin: 0; font-size: 14px; line-height: 1.35">Cần trả<span style="display: block; font-size: 19px; font-weight: 700">{{ sum.total }}</span></p><button class="btn-primary cta" type="button" onClick="{{ place }}" style="min-height: 50px; padding: 0 26px; font-size: 17px">{{ placeS }}</button></div></div>
+<div class="mbar"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><p style="margin: 0; font-size: 14px; line-height: 1.35">Cần trả<span style="display: block; font-size: 19px; font-weight: 700">{{ sum.total }}</span></p><button class="btn-primary cta buy" type="button" onClick="{{ place }}" style="min-height: 50px; padding: 0 26px; font-size: 17px">{{ placeS }}</button></div></div>
 </x-if>
 </div>
 </x-if>
@@ -634,6 +638,7 @@
 <p class="total"><span>Tổng</span><span>{{ last.totalT }}</span></p>
 <p class="text-note">Đây là đơn thử của đồ án nên sẽ không có hàng được giao.</p>
 <button class="btn-primary cta" type="button" onClick="{{ goTrack }}" style="min-height: 50px">Theo dõi đơn</button>
+<button class="btn-secondary" type="button" onClick="{{ goRem }}" style="min-height: 50px">Nhắc tôi khi sắp hết</button>
 <button class="btn-secondary" type="button" onClick="{{ goShop }}" style="min-height: 50px">Mua tiếp</button>
 </div></div>
 </div>
@@ -658,7 +663,7 @@
 <section id="mua-lai" style="max-width: 1280px; margin: 0 auto; padding: 0 var(--gut) 80px; display: flex; flex-wrap: wrap; gap: 36px 72px">
 <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h2 class="br" style="margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">Sắp hết thì nhắc bạn</h2>
-<p style="margin: 0; font-size: 17px; max-width: 30em">Chọn ngày mua và mốc muốn được nhắc. Đến ngày, bạn vào thẳng đúng sản phẩm đang dùng.</p>
+<p style="margin: 0; font-size: 17px; max-width: 30em">Chọn ngày mua và mốc muốn được nhắc. Đến ngày, lịch có link mở thẳng món đang dùng, kèm mã {{ rem.code }} giảm 15%.</p>
 <p style="margin: 0; max-width: 32em">Đang dùng nước dưỡng ẩm 170ml? Túi refill cùng dung tích rẻ hơn 52.000&nbsp;₫ so với mua chai mới.</p>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
@@ -677,7 +682,7 @@
 </div>
 <p class="panel-title" aria-live="polite">Nhắc bạn vào {{ rem.when }}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
-<a class="cta" href="{{ rem.cal }}" target="_blank" rel="noopener" style="background: var(--brand); color: var(--white); text-decoration: none; font-weight: 600; padding: 13px 24px; border-radius: 999px">Thêm vào Google Lịch</a>
+<a class="btn-primary cta lk" href="{{ rem.cal }}" target="_blank" rel="noopener" onClick="{{ rem.set }}">Thêm vào Google Lịch</a>
 <button class="btn-secondary" type="button" onClick="{{ rem.add }}" style="min-height: 50px; padding: 0 18px">Mua lại ngay</button>
 </div>
 </div>
@@ -692,6 +697,9 @@
 <h2 style="margin: 0 0 6px; font-size: 24px; font-weight: 700">Phễu mua hàng</h2>
 <p style="margin: 0 0 14px; color: var(--ink-soft)">Đếm số lần xảy ra trên trình duyệt này, dùng đúng tên sự kiện của GA4. Muốn xem trong GA4 cần gắn mã đo của nhóm.</p>
 <div style="max-width: 760px; margin-bottom: 36px"><x-each list="funnel" as="b"><div style="display: flex; align-items: center; gap: 12px; min-height: 36px"><span style="flex: 0 0 150px; font-size: 15px">{{ b.k }}</span><span style="flex: 1 1 0; height: 14px; border-radius: 4px; background: var(--track); overflow: hidden"><span style="display: block; height: 100%; background: var(--brand)" data-style="width: {{ b.w }}"></span></span><span style="flex: 0 0 40px; text-align: right; font-weight: 600">{{ b.n }}</span></div></x-each></div>
+<h2 style="margin: 0 0 6px; font-size: 24px; font-weight: 700">Đo ba giải pháp trong báo cáo</h2>
+<p style="margin: 0 0 14px; color: var(--ink-soft)">Số đứng đầu là số của giải pháp. Tên sự kiện ở giữa là tên sẽ thấy trong GA4.</p>
+<div style="max-width: 760px; margin-bottom: 36px"><x-each list="gps" as="b"><p class="list-line gp-l"><span>{{ b.k }}</span><code>{{ b.e }}</code><strong>{{ b.n }}</strong></p></x-each></div>
 <h2 style="margin: 0 0 14px; font-size: 24px; font-weight: 700">Đơn hàng</h2>
 <x-if test="noOrd"><p class="m0">Chưa có đơn. Hãy đặt thử một đơn.</p></x-if>
 <div style="display: flex; flex-direction: column; gap: 16px"><x-each list="orders" as="o">
@@ -730,7 +738,7 @@
 <x-if test="filled"><div class="dr-f">
 <x-if test="sum.offOn"><p class="spread" style="color: var(--care-dark); font-weight: 600"><span>Bạn tiết kiệm được</span><span>{{ sum.offT }}</span></p></x-if>
 <p class="spread" style="font-size: 20px; font-weight: 700"><span>Cần trả</span><span>{{ sum.total }}</span></p>
-<button class="btn-primary cta" type="button" onClick="{{ goPay }}" style="min-height: 56px; font-size: 17px">Đặt hàng</button>
+<button class="btn-primary cta buy" type="button" onClick="{{ goPay }}" style="min-height: 56px; font-size: 17px">Đặt hàng</button>
 <p class="text-note" style="text-align: center">Không cần tài khoản. Đổi trả miễn phí 30 ngày.</p>
 </div></x-if>
 </aside></x-if>
@@ -742,7 +750,7 @@
 <div class="chat-b" id="ch-b" role="log" aria-live="polite">
 <x-each list="ch.msgs" as="m"><div data-style="align-self: {{ m.side }}" class="{{ m.cls }}"><p class="m0" style="white-space: pre-line">{{ m.t }}</p>
 <x-each list="m.items" as="p"><div class="mini chat-p"><span class="mini-i" data-style="background: {{ p.tint }}"><img class="img-fit" src="{{ p.img }}" alt=""></span><span class="mini-t"><button type="button" class="chat-n" onClick="{{ p.open }}">{{ p.name }}</button><span style="font-weight: 700">{{ p.priceT }}</span></span><button class="btn-card" type="button" onClick="{{ p.addq }}" disabled="{{ p.no }}" aria-label="{{ p.addA }}">{{ p.addS }}</button></div></x-each>
-<x-if test="m.all"><button class="btn-primary cta" type="button" onClick="{{ m.addAll }}" style="width: 100%; min-height: 48px; margin-top: 8px">{{ m.allT }}</button></x-if>
+<x-if test="m.all"><button class="btn-primary cta buy" type="button" onClick="{{ m.addAll }}" style="width: 100%; min-height: 48px; margin-top: 8px">{{ m.allT }}</button></x-if>
 <x-if test="m.href"><a href="{{ m.href }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 8px; font-weight: 600">{{ m.hrefT }}</a></x-if></div></x-each>
 <div class="chips-sm" style="margin-top: 4px"><x-each list="ch.opts" as="o"><button type="button" class="pillb sm" onClick="{{ o.go }}">{{ o.t }}</button></x-each></div>
 </div>

@@ -366,7 +366,6 @@
   background: var(--white);
   color: var(--brand);
   cursor: pointer;
-  transition: background .2s, color .2s;
 }
 
 .btn-card:hover {
