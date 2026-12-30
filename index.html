@@ -445,10 +445,32 @@
 
 <section class="info" aria-label="Thông tin sản phẩm">
 <div class="info-tabs" role="tablist"><x-each list="cur.tabs" as="o"><button type="button" role="tab" onClick="{{ o.go }}" aria-selected="{{ o.on }}"><svg class="sy" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ o.sy }}"></use></svg><span>{{ o.t }}</span></button></x-each></div>
-<div class="info-g" role="tabpanel">
+<x-if test="cur.isInfo"><div class="info-g" role="tabpanel">
 <x-each list="cur.info" as="x"><div class="info-c"><span class="{{ x.cls }}"><x-if test="x.isSy"><svg class="sy" viewBox="0 0 48 48" aria-hidden="true"><use href="{{ x.sy }}"></use></svg></x-if><x-if test="x.isOrb"><span class="{{ x.fit }}">{{ x.o1 }}<x-if test="x.o2"><small>{{ x.o2 }}</small></x-if></span></x-if></span><div class="info-t"><x-if test="x.t"><h3>{{ x.t }}</h3></x-if><p>{{ x.p }}</p></div></div></x-each>
 </div>
-<p class="text-note-top">{{ cur.infoNote }}</p>
+<p class="info-n">{{ cur.infoNote }}</p></x-if>
+<x-if test="cur.isRv"><div class="rvp" role="tabpanel" aria-label="Đánh giá">
+<x-if test="rv.has"><div class="rvg">
+<div class="rvc rvc-s">
+<p class="rv-a">{{ rv.avg }}<span>trên 5</span></p>
+<p class="rv-t">{{ rv.total }}</p>
+<x-each list="rv.bars" as="b"><p class="rv-b"><span>{{ b.k }}</span><span class="rv-l"><i data-style="width: {{ b.w }}"></i></span><span>{{ b.n }}</span></p></x-each>
+</div>
+<div class="rvc">
+<h3>Hay được khen</h3>
+<x-each list="rv.good" as="g"><p class="list-line"><span>{{ g.t }}</span><span class="muted">{{ g.n }}</span></p></x-each>
+<p class="text-note-top">{{ rv.goodNote }}</p>
+</div>
+<div class="rvc">
+<h3>Hay bị chê</h3>
+<x-each list="rv.bad" as="g"><p class="list-line"><span>{{ g.t }}</span><span class="muted">{{ g.n }}</span></p></x-each>
+<p class="text-note-top">{{ rv.badNote }}</p>
+</div>
+</div>
+<p class="info-n">Số liệu lấy trên <a href="{{ cur.lzU }}" target="_blank" rel="noopener">Lazada</a> ngày 30/12/2026, trước khi cửa hàng này mở.</p></x-if>
+<x-if test="rv.none"><div class="rvc"><p class="m0">Sản phẩm này chưa có đánh giá.</p></div></x-if>
+<x-if test="ownMany"><button class="btn-link" type="button" onClick="{{ ownSort }}" style="min-height: 44px; padding: 0; margin-top: 12px">{{ ownSortL }}</button></x-if><x-each list="own" as="o"><div style="border-top: 1px solid var(--line-soft); margin-top: 16px; padding-top: 14px"><x-if test="o.pic"><img src="{{ o.pic }}" alt="Ảnh khách chụp" style="float: right; width: 110px; height: 110px; object-fit: cover; border-radius: 12px; margin: 0 0 8px 16px"></x-if><p style="margin: 0; font-weight: 700">{{ o.star }} trên 5, {{ o.skin }}</p><p style="margin: 4px 0 0">{{ o.text }}</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--ink-soft)">Mua tại cửa hàng này, {{ o.day }}</p></div></x-each>
+</div></x-if>
 </section>
 <x-if test="cur.ban"><picture class="pdp-ban"><source media="(max-width: 720px)" srcset="{{ cur.banM }}"><img src="{{ cur.banP }}" alt="{{ cur.banA }}" loading="lazy"></picture></x-if>
 
@@ -456,34 +478,6 @@
 <div class="tch" data-pad="1"><img src="{{ cur.tch.src }}" alt="{{ cur.tch.alt }}"><canvas data-touch="{{ cur.tch.feel }}" data-src="{{ cur.tch.src }}" data-demo="1" aria-hidden="true"></canvas></div>
 <div><h2 class="section-title br">{{ cur.tch.h }}</h2><p style="margin: 14px 0 0; font-size: 18px; max-width: 26em">{{ cur.tch.p }}</p><p class="text-note-top">{{ cur.tch.note }}</p></div>
 </section></x-if>
-
-<section class="block" id="danh-gia">
-<h2 class="block-title">Khách đã mua nói gì</h2>
-<x-if test="rv.has">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 28px 48px">
-<div>
-<p style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 700">{{ rv.avg }} <span style="font-size: 17px; font-weight: 500">trên 5</span></p>
-<p style="margin: 6px 0 12px; color: var(--ink-soft)">{{ rv.total }}</p>
-<x-each list="rv.bars" as="b">
-<div style="display: flex; align-items: center; gap: 10px; font-size: 14px; min-height: 26px"><span style="width: 42px">{{ b.k }}</span><span style="flex: 1 1 0; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden"><span style="display: block; height: 100%; background: var(--brand)" data-style="width: {{ b.w }}"></span></span><span style="width: 48px; text-align: right">{{ b.n }}</span></div>
-</x-each>
-</div>
-<div>
-<h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Hay được khen</h3>
-<x-each list="rv.good" as="g"><p class="list-line"><span>{{ g.t }}</span><span class="muted">{{ g.n }}</span></p></x-each>
-<p class="text-note-top">{{ rv.goodNote }}</p>
-</div>
-<div>
-<h3 style="margin: 0 0 10px; font-size: 18px; font-weight: 700">Hay bị chê</h3>
-<x-each list="rv.bad" as="g"><p class="list-line"><span>{{ g.t }}</span><span class="muted">{{ g.n }}</span></p></x-each>
-<p class="text-note-top">{{ rv.badNote }}</p>
-</div>
-</div>
-<p style="margin: 18px 0 0; font-size: 14px; color: var(--ink-soft)">Số liệu lấy trên <a href="{{ cur.lzU }}" target="_blank" rel="noopener">Lazada</a> ngày 30/12/2026, trước khi cửa hàng này mở.</p>
-</x-if>
-<x-if test="rv.none"><p class="m0">Sản phẩm này chưa có đánh giá.</p></x-if>
-<x-if test="ownMany"><button class="btn-link" type="button" onClick="{{ ownSort }}" style="min-height: 44px; padding: 0; margin-top: 12px">{{ ownSortL }}</button></x-if><x-each list="own" as="o"><div style="border-top: 1px solid var(--line-soft); margin-top: 16px; padding-top: 14px"><x-if test="o.pic"><img src="{{ o.pic }}" alt="Ảnh khách chụp" style="float: right; width: 110px; height: 110px; object-fit: cover; border-radius: 12px; margin: 0 0 8px 16px"></x-if><p style="margin: 0; font-weight: 700">{{ o.star }} trên 5, {{ o.skin }}</p><p style="margin: 4px 0 0">{{ o.text }}</p><p style="margin: 4px 0 0; font-size: 14px; color: var(--ink-soft)">Mua tại cửa hàng này, {{ o.day }}</p></div></x-each>
-</section>
 
 <section class="block">
 <h2 class="block-title">Còn phân vân? So với món gần nhất</h2>
