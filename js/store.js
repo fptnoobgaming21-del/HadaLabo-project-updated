@@ -130,6 +130,12 @@ const GUIDE = [
   { k: 'Da mụn, nhạy cảm', t: 'Da dễ kích ứng: ít món, thêm từng món một', s: '3 bước, mỗi lần chỉ thử một món mới', tex: 1, src: 'https://www.aad.org/public/diseases/acne/skin-care/tips', intro: 'Thử quá nhiều món cùng lúc dễ làm da kích ứng và mụn nặng hơn. Chọn món dịu và cho mỗi món vài tuần.', warn: 'Mụn viêm sâu, hoặc không đỡ sau vài tuần, nên gặp bác sĩ da liễu. Đang dùng thuốc trị mụn thì hỏi bác sĩ trước khi thêm món mới.',
     steps: [['rm-gel', 'Bắt đầu với gel rửa mặt dịu', 'Không xà phòng, không sulfate, nhưng có tinh dầu phong lữ. Thử ở vùng nhỏ trước, dùng ổn rồi mới thêm món tiếp theo.'], ['nd-kho', 'Thêm nước dưỡng không menthol', 'Bảng thành phần của chai này không có menthol, camphor hay cồn khô.'], ['kem-am', 'Kết thúc bằng kem dưỡng ẩm', 'Da đang dùng thuốc trị mụn thường bị khô, nên đừng bỏ bước dưỡng.']] }
 ];
+/* Tinh dầu cũng tạo mùi. Hãng ghi "không hương liệu" mà bảng thành phần có tinh dầu thì nói rõ cho khách */
+const OILS = [['pelargonium', 'phong lữ'], ['lavandula', 'oải hương'], ['mentha', 'bạc hà'], ['eucalyptus', 'khuynh diệp'], ['helichrysum', 'cúc bất tử'], ['pogostemon', 'hoắc hương'], ['ocimum', 'húng quế']];
+const OILT = (p) => {
+  const m = (p.inci || '').match(CHK[4][1]); if (!m) return ''; const o = OILS.find((x) => x[0] === m[1].toLowerCase()), n = 'tinh dầu' + (o ? ' ' + o[1] : '');
+  return (/không hương liệu|, hương liệu,/i.test(JSON.stringify([p.points, INFO[p.id]])) ? 'Hãng ghi không hương liệu, nhưng bảng thành phần có ' + n + ', cũng tạo mùi. ' : 'Bảng thành phần có ' + n + '. ') + 'Da dễ kích ứng với mùi nên thử trên vùng da nhỏ trước.';
+};
 class Store extends View {
   constructor(props) {
     super(props);
@@ -249,10 +255,10 @@ class Store extends View {
   }
   reviews(cur) {
     const v = cur.rv; if (!v) return { has: false, none: true, bars: [], good: [], bad: [] };
-    const t = v.s.reduce((a, c) => a + c, 0), few = v.tn < 20;
+    const t = v.s.reduce((a, c) => a + c, 0), few = v.tn < 20, hit = (l) => l.map(([k, n]) => ({ t: k, n: n + ' lượt' })), G = few ? [] : hit(v.h), B = hit(v.l), two = G.length > 0 && B.length > 0,
+      gn = few ? 'Mới có ' + v.tn + ' đánh giá có lời, chưa đủ để thống kê điểm hay được khen.' : 'Đếm từ khóa trong ' + v.tn + ' đánh giá có lời hiển thị đầu tiên.', bn = !v.ln ? 'Chưa có đánh giá 1 đến 3 sao nào kèm lời.' : B.length ? 'Đếm từ khóa trong ' + v.ln + ' đánh giá 1 đến 3 sao có lời.' : 'Có ' + v.ln + ' đánh giá 1 đến 3 sao kèm lời, chưa rút ra được điểm chê cụ thể.';
     return { has: true, none: false, avg: this.avg(v), total: NUMV(v.n) + ' đánh giá trên Lazada, ' + NUMV(v.m) + ' có ảnh hoặc video', bars: v.s.map((c, i) => ({ k: (5 - i) + ' sao', n: NUMV(c), w: Math.max(c ? 1 : 0, c / t * 100).toFixed(1) + '%' })),
-      good: few ? [] : v.h.map(([k, n]) => ({ t: k, n: n + ' lượt' })), goodNote: few ? 'Chưa đủ đánh giá có lời để thống kê.' : 'Đếm từ khóa trong ' + v.tn + ' đánh giá có lời hiển thị đầu tiên.',
-      bad: v.l.map(([k, n]) => ({ t: k, n: n + ' lượt' })), badNote: v.ln ? 'Đếm từ khóa trong ' + v.ln + ' đánh giá 1 đến 3 sao có lời.' : 'Chưa có đánh giá 1 đến 3 sao nào kèm lời.' };
+      two, one: !two, cls: two ? 'rvg' : 'rvg rvg-1', good: G, bad: B, goodNote: gn, badNote: bn, oneT: G.length ? 'Hay được khen' : B.length ? 'Hay bị chê' : 'Còn ít đánh giá', oneL: G.length ? G : B, oneN: (B.length ? [bn, gn] : [gn, bn]).map((v) => ({ v })) };
   }
   pass(p, skip) { const fs = this.state.fs; return FACET.every(([k, , o]) => k === skip || !fs[k].length || o.some(([v, , t]) => fs[k].includes(v) && t(p))); }
   vnd(n) { return NUMV(n) + ' ₫'; }
@@ -364,7 +370,7 @@ class Store extends View {
   info(p) {
     const s = this.state, d = INFO[p.id], T = [['Hiệu quả', 'diu', d.e], ['Thành phần', 'phantu', d.i], ['Cách dùng', 'thoa', d.u]].filter((x) => x[2].length).concat([['Đánh giá', 'sao', []]]), n = Math.max(0, T.findIndex((x) => p.id + x[0] === s.tab)), L = T[n], k = L[0], isRv = k === 'Đánh giá'; let b = 0;
     const need = ROUTE[p.need] ? p.need : TAG[p.id] || 'am', ban = { 'nd-spre': 'shiro', 'rm-spre': 'ruamat', 'rm-pre': 'ruamat', 'rm-lpre': 'ruamat', 'nd-pre': 'premium', 'kem-mat': 'premium', uv: 'giot' }[p.id] || { am: p.step < 2 ? 'muahe' : 'giot', sang: 'trang', mun: 'mun', lao: 'aging' }[need], c = CAMP.find((x) => x[0] === ban);
-    return { tabs: T.map(([t, y], i) => ({ t, sy: '#sy-' + y, on: String(i === n), go: () => { this.setState({ tab: p.id + t }); this.track('view_info', { tab: t }); } })), isRv, isInfo: !isRv,
+    return { tabs: T.map(([t, y], i) => ({ t, sy: '#sy-' + y, on: String(i === n), go: () => { this.setState({ tab: p.id + t }); this.track('view_info', { tab: t }); } })), isRv, isInfo: !isRv, oilTab: k === 'Hiệu quả' && OILT(p).startsWith('Hãng'),
       info: L[2].map((x) => { const y = k === 'Thành phần', u = k === 'Cách dùng', o = y ? x[1].split('|') : ['']; return { isSy: !!x[0], isOrb: !x[0], sy: '#sy-' + x[0], cls: x[0] ? 'sybox' : 'orb orb-' + need, o1: o[0], o2: o[1] || '', fit: o[0].length > 5 ? 'orb-s' : '', t: u ? (x[2] ? 'Bước ' + ++b : 'Ghi nhớ') : y ? x[2] : x[1], p: y ? x[3] : u ? x[1] : x[2] }; }),
       infoNote: k === 'Cách dùng' ? 'Hướng dẫn của hãng. Thử trên vùng da nhỏ trước, ngưng dùng nếu da đỏ hoặc rát.' : 'Theo công bố của hãng trên hadalabo.com.vn. Hiệu quả tùy cơ địa mỗi người.',
       ban: true, banP: 'images/banner/' + ban + '.webp', banM: 'images/banner/' + ban + '-m.webp', banA: c ? c[3] : ban === 'giot' ? 'Một giọt vỗ ẩm mượt: nước dưỡng Hada Labo 4 loại HA' : 'Lotion dưỡng trắng cao cấp Shirojyun Premium' };
@@ -385,8 +391,9 @@ class Store extends View {
   }
   /* phần chạm thử trên trang chi tiết */
   feel(p) {
-    const own = FEELS[p.id], id = own ? p.id : p.step === 1 ? 'rm-pre' : p.step === 2 || p.step === 3 ? 'nd-lao' : p.step === 4 ? (p.name.startsWith('Gel') ? 'gel-mun' : 'kem-am') : '', use = id === 'se-am' ? 'nd-lao' : id, t = TEX.find((x) => x[0] === use); if (!t) return { on: false };
-    const k = FEELS[use]; return { on: true, src: t[2], feel: k, h: FEELT[k][0], p: FEELT[k][1], alt: 'Ảnh kết cấu ' + t[1].toLowerCase(), note: (use === p.id ? 'Ảnh kết cấu thật của món này' : 'Ảnh kết cấu của ' + D[use].name.charAt(0).toLowerCase() + D[use].name.slice(1) + ', món cùng dạng') + '. Chuyển động là mô phỏng.' };
+    const own = FEELS[p.id], id = own ? p.id : p.step === 1 ? 'rm-pre' : p.step === 2 || p.step === 3 ? 'nd-lao' : p.step === 4 ? (p.name.startsWith('Gel') ? 'gel-mun' : 'kem-am') : '', use = id === 'se-am' ? 'nd-lao' : id, t = TEX.find((x) => x[0] === use), drop = use === 'nd-lao' && TAG[p.id] !== 'lao' && p.need !== 'lao'; if (!t) return { on: false };
+    const k = FEELS[use]; if (drop) return { on: true, src: 'images/water-drops.jpg', feel: k, h: FEELT[k][0], p: FEELT[k][1], alt: 'Ảnh minh họa giọt nước', note: 'Ảnh giọt nước minh họa độ lỏng, không phải ảnh chụp món này. Chuyển động là mô phỏng.' };
+    return { on: true, src: t[2], feel: k, h: FEELT[k][0], p: FEELT[k][1], alt: 'Ảnh kết cấu ' + t[1].toLowerCase(), note: (use === p.id ? 'Ảnh kết cấu thật của món này' : 'Ảnh kết cấu của ' + D[use].name.charAt(0).toLowerCase() + D[use].name.slice(1) + ', món cùng dạng') + '. Chuyển động là mô phỏng.' };
   }
   mood() {
     const s = this.state, [t, id, say, act] = MOODS[s.md], x = SETS.find((q) => q.id === id), d = this.deal(x.items), one = D[x.items[0]].step === 7;
@@ -480,7 +487,7 @@ class Store extends View {
       textures: TEX.map(([id, texName, tex]) => ({ ...this.card(id), texName, tex, feel: FEELS[id] })),
       cmp: { heads: [cur, al], rows: [['Giá', cur.priceT, al.priceT], ['Giá theo dung tích', unit || 'Chưa có', this.unit(al) || 'Chưa có'], ['Hợp với', cur.fit, al.fit], ['Khi dùng', cur.when, al.when], ['Điểm chính', cur.points[0], al.points[0]]].map(([k, a, b]) => ({ k, a, b })) },
       cur: { ...cur, ...this.gallery(cur), eta: this.eta(), ...this.info(cur), tch: this.feel(cur), ask: () => this.openChat(), whenL: low(cur.when), care0: cur.care[0], unit, siteU: cur.site ? 'https://hadalabo.com.vn/san-pham/' + cur.site + '/' : 'https://hadalabo.com.vn/san-pham/', revLabel: 'Xem trên trang hãng',
-        build: () => { this.setState((q) => ({ view: null, bp: cur.step < 6 && cur.price ? { ...q.bp, [cur.step]: cur.id } : q.bp })); this.go('build'); }, hasFact: !!cur.inci, facts: this.facts(cur), proof: SMALL.includes(cur.id) ? 'Hãng công bố hiệu quả sau 7 ngày, một phần dựa trên khảo sát ý kiến 22 người. Kết quả tùy da.' : 'Công dụng là công bố của hãng, kết quả tùy da.',
+        build: () => { this.setState((q) => ({ view: null, bp: cur.step < 6 && cur.price ? { ...q.bp, [cur.step]: cur.id } : q.bp })); this.go('build'); }, hasFact: !!cur.inci, oil: OILT(cur), facts: this.facts(cur), proof: SMALL.includes(cur.id) ? 'Hãng công bố hiệu quả sau 7 ngày, một phần dựa trên khảo sát ý kiến 22 người. Kết quả tùy da.' : 'Công dụng là công bố của hãng, kết quả tùy da.',
         priceNote: cur.price ? 'Đã gồm thuế. Phí giao 16.500 ₫, miễn phí từ 300.000 ₫. Đổi trả trong 30 ngày.' : 'Sản phẩm này chưa mở bán vì chưa có giá niêm yết.',
         hasVar: vs.length > 1, vars: vs.map((i) => ({ label: (i.startsWith('rf') ? 'Túi refill ' : '') + D[i].size, sub: D[i].price ? this.money(D[i].price) : 'Chưa mở bán', on: i === cur.id, bd: i === cur.id ? 'var(--brand)' : 'var(--field)', bg: i === cur.id ? 'var(--sky)' : 'var(--white)', open: () => this.setState({ view: i, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }) })),
         inciT: cur.inci || 'Trang gốc chưa hiển thị bảng thành phần cho sản phẩm này. Hãy xem trên bao bì hoặc hỏi gian hàng chính hãng trước khi mua.',

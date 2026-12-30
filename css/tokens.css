@@ -1,5 +1,6 @@
 /* Màu và phông chữ. Đổi ở đây là đổi cả website. */
 :root {
+  --gut: 24px;
   --brand: #0b5cab; /* Xanh chủ đạo: nút, liên kết */
   --brand-dark: #07407f; /* Xanh khi rê chuột */
   --ink: #0a2540; /* Chữ chính, chân trang */
@@ -25,3 +26,5 @@
   --font-title: 'Philosopher', 'Be Vietnam Pro', Georgia, serif; /* Tiêu đề, cùng dáng chữ trên nhãn chai */
   --font-body: 'Be Vietnam Pro', Arial, sans-serif; /* Nội dung */
 }
+
+@media (max-width: 960px) { :root { --gut: 20px; } }

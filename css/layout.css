@@ -302,6 +302,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .info-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
 .info-c{display:flex;gap:20px;align-items:center}
 .info-g,.rvp{animation:info-in .28s ease-out}@keyframes info-in{from{opacity:0;transform:translateY(8px)}}
+.info-w{margin-top:8px;color:var(--ink);font-weight:500}
 .info-n{margin:28px 0 0;font-size:14px;color:var(--ink-soft)}
 .rvg{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:20px}
 .rvc{background:var(--white);border-radius:24px;padding:24px;min-width:0}.rvc h3{margin:0 0 10px;font-size:19px;line-height:1.3}
@@ -381,3 +382,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 @media (max-width:640px){.rvg{grid-template-columns:minmax(0,1fr)}.info{padding:0 12px 20px}.info-tabs{padding:0;gap:0}.info-tabs button{flex-direction:column;gap:4px;font-size:clamp(12px,3.4vw,14px);padding:12px 1px 9px;flex:1 1 auto}}
 @media (prefers-reduced-motion:reduce){.info-g,.rvp{animation:none}}
+
+/* ---------- Trang sản phẩm: trên màn hẹp, tên và giá đứng ngay sau ảnh, ba ưu điểm xuống sau nút mua ---------- */
+.pdp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:12px;align-items:start}
+.pdp-r{display:flex;flex-direction:column;gap:18px;min-width:0}.pdp-l{min-width:0}.pdp-adv{margin-top:24px}
+@media (max-width:1015px){.pdp{display:flex;flex-direction:column;align-items:stretch;gap:18px}.pdp-l,.pdp-r{display:contents}.pdp-adv{order:1;margin-top:0}.pdp-end{order:2}}
+.rvg-1{grid-template-columns:1.15fr 2fr;background:var(--white);border-radius:24px}.rvg-1 .rvc{background:none}.rv-n{margin:12px 0 0;color:var(--ink-soft)}.rvc-1 h3+.rv-n{margin-top:0}
+@media (max-width:960px){.rvg-1{grid-template-columns:minmax(0,1fr)}}
+.foot-l{display:flex;flex-direction:column;align-items:flex-start}.footer-link{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:640px){.pdp .stage{aspect-ratio:10/9}.pdp .stage+.text-note-top{margin-top:8px;font-size:13px;line-height:1.4}.pdp-l>div[role=group] button{position:relative}.pdp-l>div[role=group] button>span+span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

@@ -118,7 +118,7 @@
 .page {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 20px 88px;
+  padding: 28px var(--gut) 88px;
 }
 
 .section {
@@ -136,7 +136,7 @@
 .section-first {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 20px 80px;
+  padding: 28px var(--gut) 80px;
 }
 
 .page-title {

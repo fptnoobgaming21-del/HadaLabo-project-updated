@@ -311,7 +311,7 @@ const CAT = [
     price: 101,
     rate: 0,
     fit: "da nhạy cảm, dễ đỏ hoặc châm chích",
-    points: ["Dạng gel, không xà phòng, không sulfate", "Panthenol làm dịu da", "pH cân bằng, không hương liệu"],
+    points: ["Dạng gel, không xà phòng, không sulfate", "Panthenol làm dịu da", "pH cân bằng, không chất tạo màu"],
     how: ["Làm ướt mặt, lấy một lượng vừa đủ.", "Tạo bọt rồi thoa đều khắp mặt.", "Rửa sạch với nước, dùng sáng và tối."],
     care: ["Tránh để bọt vào mắt."],
     inci: "Water, Disodium Cocoyl Glutamate, Laureth-6 Carboxylic Acid, Cocamide DEA, Glycerin, Pentylene Glycol, Acrylates Copolymer, Coco-Betaine, PEG-150 Pentaerythrityl Tetrastearate, PPG-2 Hydroxyethyl Cocamide, Sodium Hyaluronate (HA), Hydrolyzed Sodium Hyaluronate (Nano HA), Lactococcus/Hyaluronic Acid Ferment Filtrate (Fermented HA), Sodium Acetylated Hyaluronate (Super HA), Panthenol, Citric Acid, Polyquaternium-7, Polyquaternium-39, Phenoxyethanol, Sodium Hydroxide, Disodium EDTA, Sodium Chloride, Sodium Metabisulfite, Butylene Glycol, Sodium Citrate, Sodium Benzoate, Pelargonium Graveolens Oil.",
