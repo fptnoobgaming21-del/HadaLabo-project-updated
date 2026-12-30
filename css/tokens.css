@@ -1,0 +1,27 @@
+/* Màu và phông chữ. Đổi ở đây là đổi cả website. */
+:root {
+  --brand: #0b5cab; /* Xanh chủ đạo: nút, liên kết */
+  --brand-dark: #07407f; /* Xanh khi rê chuột */
+  --ink: #0a2540; /* Chữ chính, chân trang */
+  --ink-soft: #3b4f64; /* Chữ phụ */
+  --ink-off: #5b6f82; /* Nút bị khóa */
+  --white: #ffffff; /* Nền trắng */
+  --sky: #eaf4fb; /* Nền xanh nhạt của khung */
+  --mist: #f3f7fa; /* Nền xám nhạt */
+  --sky-hero: #d6eaf8; /* Nền ảnh đầu trang trên điện thoại */
+  --sky-chip: #dcecf8; /* Nền nhãn bộ lọc */
+  --line: #c4d6e6; /* Đường kẻ */
+  --line-soft: #d5e3ee; /* Đường kẻ nhạt */
+  --field: #7c93a8; /* Viền ô nhập */
+  --track: #e3ebf2; /* Nền thanh biểu đồ */
+  --warn-bg: #fbf1d3; /* Nền lời nhắc */
+  --warn: #8a4b00; /* Chữ lời nhắc */
+  --error: #a3161f; /* Báo lỗi, dòng Pro-Aging */
+  --care: #0a7467; /* Dòng Acne Care, thanh đã đủ mức */
+  --care-dark: #0a6358; /* Nhãn hợp da */
+  --white-line: #123a8c; /* Dòng Perfect White */
+  --focus: #e08a00; /* Viền khi dùng bàn phím */
+
+  --font-title: 'Philosopher', 'Be Vietnam Pro', Georgia, serif; /* Tiêu đề, cùng dáng chữ trên nhãn chai */
+  --font-body: 'Be Vietnam Pro', Arial, sans-serif; /* Nội dung */
+}

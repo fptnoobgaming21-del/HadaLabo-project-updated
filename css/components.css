@@ -1,0 +1,401 @@
+/* Các mảnh giao diện dùng lại: nút, ô nhập, khung, tiêu đề. */
+
+.btn-primary {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  background: var(--brand);
+  color: var(--white);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.btn-secondary {
+  font: inherit;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.btn-link {
+  font: inherit;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.input {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--field);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.select {
+  font: inherit;
+  width: 100%;
+  height: 48px;
+  padding: 0 10px;
+  border: 1.5px solid var(--field);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.back-link {
+  font: inherit;
+  font-weight: 500;
+  min-height: 44px;
+  color: var(--brand);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.media-btn {
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.footer-link {
+  font: inherit;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--white);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.step-btn {
+  font: inherit;
+  font-size: 20px;
+  width: 46px;
+  height: 50px;
+  border: 0;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.step-btn-sm {
+  font: inherit;
+  font-size: 18px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--field);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 20px 88px;
+}
+
+.section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 112px 24px;
+}
+
+.section-top {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 104px 24px 0;
+}
+
+.section-first {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.1;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 60px);
+  line-height: 1.1;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.panel {
+  background: var(--sky);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.field-label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.field-error {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--error);
+}
+
+.note {
+  margin: 0;
+  background: var(--warn-bg);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.faq {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.faq-q {
+  font-weight: 600;
+  font-size: 17px;
+  padding: 4px 0;
+}
+
+.faq-a {
+  margin: 8px 0 4px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips-sm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.img-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.img-fit-block {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.set-img {
+  height: 100%;
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 48%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.text-sm {
+  margin: 0;
+  font-size: 14px;
+}
+
+.text-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.text-note-top {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.muted {
+  color: var(--ink-soft);
+}
+
+.m0 {
+  margin: 0;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.spread {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.list-line {
+  margin: 0;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.total {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.order {
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progress {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.block {
+  margin-top: 56px;
+}
+
+.block-title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sub-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+
+.btn-card {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brand);
+  background: var(--white);
+  color: var(--brand);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.btn-card:hover {
+  background: var(--brand);
+  color: var(--white);
+}
+
+.btn-card:disabled {
+  border-color: var(--line);
+  color: var(--ink-off);
+  background: var(--mist);
+  cursor: default;
+}
+
+.btn-glass {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn-glass.sq {
+  width: 44px;
+  padding: 0;
+  font-size: 20px;
+}
