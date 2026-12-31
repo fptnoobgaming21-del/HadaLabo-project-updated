@@ -56,7 +56,7 @@ Giữ nguyên phần trong `{{ }}`. Còn lại (chữ, thẻ, class, style) sử
 
 ## Đo bằng GA4
 
-Website đẩy sẵn bốn sự kiện `view_item`, `add_to_cart`, `begin_checkout`, `purchase` vào `dataLayer`. Muốn thấy số trong GA4, thêm mã Google Tag Manager của nhóm vào `<head>` của `index.html`.
+Website đẩy sẵn `view_item`, `add_to_cart`, `begin_checkout` và `demo_purchase` vào `dataLayer`. Đơn trên web là đơn thử nên không dùng tên `purchase`, để không lẫn vào doanh thu thật trong GA4. Muốn thấy số trong GA4, thêm mã Google Tag Manager của nhóm vào `<head>` của `index.html`.
 
 ## Còn thiếu để bán thật
 
@@ -95,7 +95,7 @@ Tên, logo và ảnh sản phẩm thuộc Rohto-Mentholatum Việt Nam, lấy t�
 | Giải pháp | Trên web | Sự kiện đo |
 |---|---|---|
 | 1. Website tư vấn, sàn chốt đơn | Nút "Mua trên Shopee chính hãng" ở trang sản phẩm, link có mã UTM | `shopee_click` |
-| 2. Trắc nghiệm chọn đúng sản phẩm | Trang "Tìm theo da", 4 câu, gợi ý 2 đến 3 món kèm lý do | `quiz_start`, `quiz_complete`, `quiz_add_set` |
+| 2. Trắc nghiệm chọn đúng sản phẩm | Trang "Tìm theo da", 4 câu, gợi ý 2 đến 3 món kèm lý do | `quiz_cta`, `quiz_start`, `quiz_complete`, `quiz_add_set` |
 | 3. Nhắc mua lại | Trang "Đơn của tôi", lịch nhắc có link mở thẳng món đang dùng và mã `MUALAI15` | `reminder_set`, `reminder_return` |
 
 Số đếm xem ở trang "Quản lý đơn". Mã `DOAN10`, `MUALAI15` chỉ là mã thử nghiệm của đồ án. Tin nhắn mua lại trên Shopee phải gửi từ gian hàng, web không làm được.
@@ -106,3 +106,10 @@ Số đếm xem ở trang "Quản lý đơn". Mã `DOAN10`, `MUALAI15` chỉ là
 - Video ở trang sản phẩm được nhúng từ kênh YouTube Hada Labo Vietnam, chỉ tải khi khách bấm, ghi sự kiện `video_start`. Danh sách nằm ở `VID` trong `js/store.js`; xóa một dòng thì món đó không hiện video.
 - Mở `index.html` trực tiếp từ máy thì YouTube có thể không phát. Trên web đã đăng thì phát bình thường.
 - Hình người mẫu, logo và video thuộc về Hada Labo, chỉ dùng cho đồ án.
+
+## Quy tắc trắc nghiệm
+
+- Bốn nhóm da: thường khô, dầu, mụn, nhạy cảm. Danh sách món nằm ở `LIST` trong hàm `result()` của `js/store.js`, món đứng trước được ưu tiên trước.
+- Mỗi nhóm chỉ gồm món mà hãng ghi hợp nhóm đó, hoặc hợp mọi loại da. Da nhạy cảm không nhận món có menthol, camphor hay Retinol.
+- Khi ngân sách không đủ, web nói rõ còn thiếu bao nhiêu thay vì đưa món của loại da khác.
+- Quy tắc do nhóm viết từ mô tả công khai, cần bộ phận sản phẩm của hãng duyệt.

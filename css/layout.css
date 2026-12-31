@@ -279,7 +279,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .camp-i{width:60px;height:60px;border-radius:50%;padding:5px;box-sizing:border-box;box-shadow:0 0 0 1.5px var(--line-soft)}
 .camp-tab[aria-pressed=true]{font-weight:700;color:var(--brand)}.camp-tab[aria-pressed=true] .camp-i{box-shadow:0 0 0 3px var(--brand)}
 .camp-buy{display:flex;align-items:center;gap:24px;flex:none}
-.camp-n{margin:0;font-size:22px;line-height:1.25;max-width:15em}
+.camp-n{margin:0;font-family:var(--font-title);font-size:22px;line-height:1.25;max-width:15em}
 
 /* ---------- Năm dòng ---------- */
 .lines{display:flex;flex-wrap:wrap;gap:28px 16px;margin-top:28px}
@@ -430,3 +430,17 @@ button:not(:disabled):not(.hot):not(.pic):active,.lk:active,.sp-go:active{transf
 @media (hover:hover){.vid-b:hover img{transform:scale(1.03)}.vid-b:hover .vid-p{transform:scale(1.07)}}
 @media (max-width:640px){.vid{border-radius:20px}.vid-p{width:64px;height:64px;margin:-32px 0 0 -32px}}
 @media (prefers-reduced-motion:reduce){.vid-b img,.vid-p{transition:none}}
+
+/* ---------- Khối đầu trang: mời làm trắc nghiệm bên trái, chiến dịch của hãng bên phải ---------- */
+.camp-top{display:grid;grid-template-columns:minmax(380px,37fr) 63fr;background:var(--sky)}
+.camp-q{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px 40px 32px max(var(--gut),calc((100vw - 1280px)/2));box-sizing:border-box}
+.camp-q h1{margin:0;font-family:var(--font-title);font-weight:400;font-size:clamp(34px,3.5vw,54px);line-height:1.12;text-wrap:balance}.camp-q p{margin:0;font-size:17px;max-width:27em;color:var(--ink-soft)}
+.camp-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:4px}.camp-btns .btn-primary{min-height:56px;padding:0 30px;font-size:17px}.camp-btns .btn-link{min-height:44px;font-weight:600;padding:0}
+.camp-top .camp-pic{min-width:0;height:100%}.camp-top picture{display:block;height:100%}.camp-top .camp-pic img{height:100%;min-height:380px;max-height:66vh;object-fit:cover}
+@media (max-width:960px){.camp-top{grid-template-columns:minmax(0,1fr)}.camp-q{padding:26px var(--gut) 28px;gap:12px}.camp-q h1{font-size:34px}.camp-q p{font-size:16px}.camp-btns .btn-primary{flex:1 1 220px}.camp-top .camp-pic img{height:auto;min-height:0;max-height:none}}
+.dx{display:inline-block;font-style:normal;font-size:12px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;background:var(--sky-chip);color:var(--brand-dark);white-space:nowrap;vertical-align:middle}
+.sp-main{min-height:58px;font-size:18px;width:100%}.btn-primary.sp-go,.btn-primary.sp-go:hover{color:var(--white)}
+.lk2{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--brand);text-underline-offset:4px}
+.try{border-top:1px solid var(--line);margin-top:6px;padding-top:16px;display:flex;flex-direction:column;gap:12px}.try-h{margin:0}
+.section-title{font-size:clamp(30px,3.6vw,50px)}
+.dr-x2{font:inherit;font-size:14px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink-soft);text-decoration:underline;cursor:pointer}.mini-q{flex-wrap:wrap;gap:0 12px}.mini-q .lk2{font-size:14px}
