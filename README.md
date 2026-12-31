@@ -99,3 +99,10 @@ Tên, logo và ảnh sản phẩm thuộc Rohto-Mentholatum Việt Nam, lấy t�
 | 3. Nhắc mua lại | Trang "Đơn của tôi", lịch nhắc có link mở thẳng món đang dùng và mã `MUALAI15` | `reminder_set`, `reminder_return` |
 
 Số đếm xem ở trang "Quản lý đơn". Mã `DOAN10`, `MUALAI15` chỉ là mã thử nghiệm của đồ án. Tin nhắn mua lại trên Shopee phải gửi từ gian hàng, web không làm được.
+
+## Mạng xã hội và video của hãng
+
+- Bốn kênh chính thức nằm ở cuối trang chủ và chân trang. Link sửa trong `index.html`, tìm `so-c` và `so-f`. Hình ở `images/scenes/kenh-1.webp` đến `kenh-4.webp`.
+- Video ở trang sản phẩm được nhúng từ kênh YouTube Hada Labo Vietnam, chỉ tải khi khách bấm, ghi sự kiện `video_start`. Danh sách nằm ở `VID` trong `js/store.js`; xóa một dòng thì món đó không hiện video.
+- Mở `index.html` trực tiếp từ máy thì YouTube có thể không phát. Trên web đã đăng thì phát bình thường.
+- Hình người mẫu, logo và video thuộc về Hada Labo, chỉ dùng cho đồ án.

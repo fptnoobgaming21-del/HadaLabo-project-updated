@@ -135,6 +135,9 @@ const QZ = ['skin', 'need', 'own', 'bud'];
 /* Giải pháp 1: dẫn đúng món trên gian hàng Shopee chính hãng. Mã UTM để gian hàng biết khách đến từ web */
 const SHOPEE = (p) => 'https://shopee.vn/' + (p.sh ? 'product/95753434/' + p.sh : 'hadalabo.officialstore') + '?utm_source=web_nhom&utm_medium=referral&utm_campaign=gp1_website_tu_van&utm_content=' + p.id;
 /* Giải pháp 3: mã thử nghiệm cho khách mua lại, dùng khi mở từ lịch nhắc hoặc đã có đơn trên trình duyệt này */
+/* Video chính thức trên kênh YouTube Hada Labo Vietnam: [mã video, số giây, năm đăng]. Chỉ tải khi khách bấm. Bỏ dòng nào thì món đó không hiện video */
+const VID = { 'nd-kho': ['Dn7dkPOgl4M', 25, 2026], 'nd-kho100': ['Dn7dkPOgl4M', 25, 2026], 'nd-kho40': ['Dn7dkPOgl4M', 25, 2026], 'rf-kho': ['_QcO1bgsVsw', 6, 2023], 'rm-am': ['mThGEchLa5s', 15, 2024], 'tt-am': ['Fj_5dPZgjvc', 15, 2024], 'tt-am40': ['Fj_5dPZgjvc', 15, 2024],
+  'se-am': ['P8zGEhuQH3U', 15, 2024], 'se-sang': ['hMv566i-PDM', 23, 2023], 'se-mun': ['lCYC-UHz4Bw', 40, 2026], 'se-lao': ['b8YD9VIplGI', 15, 2026], 'rm-pre': ['sFIyZD4SHv0', 25, 2022], 'rm-spre': ['sFIyZD4SHv0', 25, 2022], 'rm-lpre': ['sFIyZD4SHv0', 25, 2022] };
 const RE = { code: 'MUALAI15', rate: .15 };
 const OILS = [['pelargonium', 'phong lữ'], ['lavandula', 'oải hương'], ['mentha', 'bạc hà'], ['eucalyptus', 'khuynh diệp'], ['helichrysum', 'cúc bất tử'], ['pogostemon', 'hoắc hương'], ['ocimum', 'húng quế']];
 const OILT = (p) => {
@@ -151,7 +154,7 @@ class Store extends View {
   /* Mỗi trang, mỗi món có đường dẫn riêng để chia sẻ và để nút Quay lại hoạt động */
   route() { const s = this.state; return s.pg ? '#/' + ROUTES[s.pg] : s.view ? '#/mon/' + s.view : ''; }
   read() {
-    const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p[0] === 'mon' && D[p[1]]) return { ...(p[2] === 'nhac' ? { reb: p[1], vc: RE.code } : {}), pg: '', view: p[1], shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0, qty: 1 };
+    const p = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'); if (p[0] === 'mon' && D[p[1]]) return { ...(p[2] === 'nhac' ? { reb: p[1], vc: RE.code } : {}), pg: '', view: p[1], vid: '', shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0, qty: 1 };
     const pg = Object.keys(ROUTES).find((k) => ROUTES[k] === p[0]) || ''; return { pg: (pg === 'done' || pg === 'gate') && !this.state.ord.length ? '' : pg, view: null };
   }
   draw() {
@@ -190,7 +193,7 @@ class Store extends View {
     const mk = { kho: 0, dau: 1, mun: 2 }[this.state.skin]; return { ...p, mine: this.state.prof && SKIN[mk][2].includes(id), mineT: ['Hợp da khô của bạn', 'Hợp da dầu của bạn', 'Hợp da mụn, nhạy cảm của bạn'][mk], yes: !!p.price, p1: p.points[0].split(', bản nâng')[0], starT: p.rv ? '★ ' + this.avg(p.rv) : 'Chưa có đánh giá', starN: p.rv ? '(' + NUMV(p.rv.n) + ')' : '', stepT: STEPN[p.step] || '', sizes: [], img: p.src, img2: ((p.gal || []).find((g) => g[0] === 'k') || (p.gal || [])[0] || [])[1] || '', tint: TINT[p.need], priceT: this.money(p.price), long: p.name + ', ' + p.size,
       meta: p.size + (p.rv ? ', ' + this.avg(p.rv) + '/5 từ ' + NUMV(p.rv.n) + ' đánh giá' : ''), line: this.line(p)[0], lineC: this.line(p)[1], when: this.when(p),
       lzU: lz, no: !p.price, addL: p.price ? 'Thêm vào giỏ' : 'Chưa mở bán', addBg: p.price ? 'var(--brand)' : 'var(--ink-off)', add: () => this.add([id]),
-      open: () => { this.grab(id); this.setState({ pg: '', from: this.state.pg || (this.state.view ? this.state.from : ''), toast: '', qty: 1, view: id, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }); this.morph(id); } };
+      open: () => { this.grab(id); this.setState({ pg: '', from: this.state.pg || (this.state.view ? this.state.from : ''), toast: '', qty: 1, view: id, vid: '', shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }); this.morph(id); } };
   }
   look(on) { return { on, bg: on ? 'var(--brand)' : 'var(--white)', fg: on ? 'var(--white)' : 'var(--ink)', bd: on ? 'var(--brand)' : 'var(--field)' }; }
   opts(list, key, extra) { return list.map(([id, label]) => ({ id, label, ...this.look(this.state[key] === id), pick: () => { if (key === 'skin') SV('skin', id); if (QZ.includes(key)) this.quizStep(key); if (key === 'gap') this.remN = 0; this.setState({ [key]: id, copied: false, ...(extra || {}) }); } })); }
@@ -380,6 +383,10 @@ class Store extends View {
     if (!this.ct && !this.still && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.ct = setInterval(() => { const q = this.state, el = document.querySelector('.camp'); if (q.pg || q.view || q.dr || q.ch || document.hidden || scrollY > 500 || !el || el.matches(':hover') || el.contains(document.activeElement)) return; const n = (q.cp + 1) % CAMP.length, im = new Image(); im.onload = () => this.setState({ cp: n }); im.src = 'images/banner/' + CAMP[n][0] + (innerWidth < 721 ? '-m' : '') + '.webp'; }, 7000);
     return { pc: 'images/banner/' + f + '.webp', mob: 'images/banner/' + f + '-m.webp', alt, name: p.name, priceT: p.priceT, sub: p.size, cta: p.no ? 'Xem chi tiết' : 'Thêm vào giỏ', add: p.no ? p.open : p.add, open: p.open, tabs: CAMP.map(([, i, t], n) => ({ ...this.card(i), t, on: n === s.cp, go: () => { pick(n); this.track('select_promotion', { name: t }); } })) };
   }
+  video(p) {
+    const v = VID[p.id]; if (!v) return { on: false }; const live = this.state.vid === p.id;
+    return { on: true, wait: !live, live, play: () => { this.setState({ vid: p.id }); this.track('video_start', { id: p.id, video_id: v[0] }); }, src: 'https://www.youtube-nocookie.com/embed/' + v[0] + '?autoplay=1&rel=0&playsinline=1&hl=vi', href: 'https://www.youtube.com/watch?v=' + v[0], label: 'Phát video ' + p.name + ', ' + v[1] + ' giây', len: v[1] + ' giây', note: 'Video quảng cáo của hãng, đăng năm ' + v[2] + '. Con số trong video là công bố của hãng.' };
+  }
   /* Bốn tab Hiệu quả, Thành phần, Cách dùng, Đánh giá, đều mở ngay trong khung. Dữ liệu ở js/info.js, đánh giá ở js/products.js */
   info(p) {
     const s = this.state, d = INFO[p.id], T = [['Hiệu quả', 'diu', d.e], ['Thành phần', 'phantu', d.i], ['Cách dùng', 'thoa', d.u]].filter((x) => x[2].length).concat([['Đánh giá', 'sao', []]]), n = Math.max(0, T.findIndex((x) => p.id + x[0] === s.tab)), L = T[n], k = L[0], isRv = k === 'Đánh giá'; let b = 0;
@@ -500,7 +507,7 @@ class Store extends View {
         cal: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Mua lại ' + rp.name) + '&dates=' + ymd(base) + '/' + ymd(nx) + '&details=' + encodeURIComponent('Mở đúng món đang dùng: ' + location.href.split('#')[0] + '#/mon/' + rp.id + '/nhac\nMã ' + RE.code + ' giảm 15%, mã thử nghiệm của đồ án.'), set: () => this.track('reminder_set', { id: s.rid, days: s.gap }) },
       textures: TEX.map(([id, texName, tex]) => ({ ...this.card(id), texName, tex, feel: FEELS[id] })),
       cmp: { heads: [cur, al], rows: [['Giá', cur.priceT, al.priceT], ['Giá theo dung tích', unit || 'Chưa có', this.unit(al) || 'Chưa có'], ['Hợp với', cur.fit, al.fit], ['Khi dùng', cur.when, al.when], ['Điểm chính', cur.points[0], al.points[0]]].map(([k, a, b]) => ({ k, a, b })) },
-      cur: { ...cur, ...this.gallery(cur), eta: this.eta(), ...this.info(cur), tch: this.feel(cur), ask: () => this.openChat(), whenL: low(cur.when), care0: cur.care[0], unit, siteU: cur.site ? 'https://hadalabo.com.vn/san-pham/' + cur.site + '/' : 'https://hadalabo.com.vn/san-pham/', revLabel: 'Xem trên trang hãng',
+      cur: { ...cur, ...this.gallery(cur), eta: this.eta(), ...this.info(cur), tch: this.feel(cur), vid: this.video(cur), ask: () => this.openChat(), whenL: low(cur.when), care0: cur.care[0], unit, siteU: cur.site ? 'https://hadalabo.com.vn/san-pham/' + cur.site + '/' : 'https://hadalabo.com.vn/san-pham/', revLabel: 'Xem trên trang hãng',
         build: () => { this.setState((q) => ({ view: null, bp: cur.step < 6 && cur.price ? { ...q.bp, [cur.step]: cur.id } : q.bp })); this.go('build'); }, spU: SHOPEE(cur), spT: cur.sh ? 'Mua trên Shopee chính hãng' : 'Mở gian hàng Shopee chính hãng', spGo: () => this.track('shopee_click', { id: cur.id }), re: s.reb === cur.id, reT: 'Đến lúc mua lại rồi. Mã ' + RE.code + ' giảm 15% đã điền sẵn ở bước đặt hàng. Đây là mã thử nghiệm của đồ án.', hasFact: !!cur.inci, oil: OILT(cur), facts: this.facts(cur), proof: SMALL.includes(cur.id) ? 'Hãng công bố hiệu quả sau 7 ngày, một phần dựa trên khảo sát ý kiến 22 người. Kết quả tùy da.' : 'Công dụng là công bố của hãng, kết quả tùy da.',
         priceNote: cur.price ? 'Đã gồm thuế. Phí giao 16.500 ₫, miễn phí từ 300.000 ₫. Đổi trả trong 30 ngày.' : 'Sản phẩm này chưa mở bán vì chưa có giá niêm yết.',
         hasVar: vs.length > 1, vars: vs.map((i) => ({ label: (i.startsWith('rf') ? 'Túi refill ' : '') + D[i].size, sub: D[i].price ? this.money(D[i].price) : 'Chưa mở bán', on: i === cur.id, bd: i === cur.id ? 'var(--brand)' : 'var(--field)', bg: i === cur.id ? 'var(--sky)' : 'var(--white)', open: () => this.setState({ view: i, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }) })),
