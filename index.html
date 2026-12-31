@@ -45,12 +45,15 @@
 
 <section class="camp" aria-label="Tìm món hợp da và chiến dịch của Hada Labo">
 <div class="camp-top">
+<div class="camp-bgs" aria-hidden="true"><x-each list="camp.slides" as="b"><span class="camp-bg" data-style="background-image: {{ b.bg }}; opacity: {{ b.o }}"></span></x-each></div>
+<div class="camp-pic">
+<button class="camp-win" type="button" onClick="{{ camp.open }}" onTouchstart="{{ camp.t0 }}" onTouchend="{{ camp.t1 }}" aria-label="{{ camp.alt }}"><x-each list="camp.slides" as="b"><span class="{{ b.cls }}"><picture><source media="(max-width: 720px)" srcset="{{ b.mob }}"><img src="{{ b.pc }}" alt="" width="2560" height="1087"></picture></span></x-each></button>
+</div>
 <div class="camp-q"><h1>Hiểu làn da, chọn đúng món</h1><p>Trả lời 4 câu về loại da, điều muốn cải thiện, món đang có và ngân sách. Mỗi gợi ý đều ghi rõ vì sao hợp.</p>
 <div class="camp-btns"><button class="btn-primary cta buy" type="button" onClick="{{ heroQuiz }}">Tìm món hợp da tôi</button><button class="btn-link" type="button" onClick="{{ goAll }}">Xem 47 sản phẩm</button></div></div>
-<button class="camp-pic" type="button" onClick="{{ camp.open }}" aria-label="{{ camp.alt }}"><picture><source media="(max-width: 720px)" srcset="{{ camp.mob }}"><img src="{{ camp.pc }}" alt="{{ camp.alt }}" width="2560" height="1087"></picture></button>
 </div>
 <div class="camp-bar"><div class="camp-in">
-<div class="camp-tabs" role="group" aria-label="Chọn chiến dịch"><x-each list="camp.tabs" as="o"><button type="button" class="camp-tab" onClick="{{ o.go }}" aria-pressed="{{ o.on }}"><span class="camp-i" data-style="background: {{ o.tint }}"><img class="img-fit" src="{{ o.img }}" alt=""></span><span class="camp-l">{{ o.t }}</span></button></x-each></div>
+<div class="camp-tabs" role="group" aria-label="Chọn chiến dịch"><x-each list="camp.tabs" as="o"><button type="button" class="camp-tab" onClick="{{ o.go }}" aria-pressed="{{ o.on }}"><span class="camp-i" data-style="background: {{ o.tint }}"><img class="img-fit" src="{{ o.img }}" alt=""></span><span class="camp-l">{{ o.t }}</span><span class="{{ o.bar }}" aria-hidden="true"></span></button></x-each></div>
 <div class="camp-buy"><div style="min-width: 0"><p class="camp-n">{{ camp.name }}</p><p class="m0"><strong>{{ camp.priceT }}</strong> <span class="muted">{{ camp.sub }}</span></p></div>
 <button class="btn-secondary" type="button" onClick="{{ camp.open }}" style="min-height: 50px; padding: 0 24px; flex: none">Xem món này</button></div>
 </div></div>

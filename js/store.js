@@ -34,12 +34,13 @@ const MOODS = [
   ['Bắt đầu có nếp nhăn', 's-lao', 'Thấy nếp nhăn đầu tiên, ai cũng chững lại một chút. Thêm vài phút mỗi tối là bắt đầu được rồi.', 'Retinol dùng buổi tối, đi cùng kem dưỡng ẩm. Không dùng khi mang thai hoặc cho con bú.'],
   ['Chưa biết bắt đầu từ đâu', 's-kit1', 'Nhiều tên hoạt chất quá, đọc xong càng rối. Vậy cứ thử nhỏ trước.', 'Bộ du lịch ba món cỡ nhỏ, đủ để biết da mình có hợp không.']
 ];
+const NOPIC = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 /* Banner chiến dịch lấy từ hadalabo.com.vn: [tên file trong images/banner, món mua ngay, chữ trên nút chọn, mô tả ảnh] */
 const CAMP = [
   ['chotnam', 'nd-kho', 'Dưỡng ẩm', 'Vỗ ẩm mượt, chốt năm mượt: nước dưỡng ẩm Hada Labo'],
   ['mun', 'se-mun', 'Da mụn', 'Công thức Microbiome cải thiện da mụn: serum Hada Labo Acne Care. Kết quả thử trên 22 người tại Trung Quốc năm 2024'],
   ['premium', 'nd-pre', 'Premium', 'Premium siêu dưỡng đa tầng, chạm da ẩm mượt: 8 loại HA'],
-  ['aging', 'se-lao', 'Lão hóa', 'Hada Labo Pro-Aging, hãy yêu da qua từng năm tháng: Retinol, 5% Niacinamide, Collagen'],
+  ['aging2', 'se-lao', 'Lão hóa', 'Không bao giờ quá sớm hay quá muộn, bắt đầu với Hada Labo Pro-Aging. Mốc 7 ngày là công bố của hãng'],
   ['trang', 'se-sang', 'Mờ thâm', '7 ngày sáng da mờ thâm: serum Hada Labo Perfect White'],
   ['muahe', 'rm-am', 'Bộ 3 bước', 'Đơn giản 3 bước, da hè nhẹ mượt: tẩy trang, rửa mặt và nước dưỡng'],
   ['ruamat', 'rm-pre', 'Rửa mặt', 'Khoa học dưỡng da từ bước làm sạch: Hada Labo Premium Cleanser']
@@ -396,10 +397,18 @@ class Store extends View {
       gate: { bad: s.bad2, ok: () => { up({ paid: 2 }); this.setState({ bad2: false }); this.go('done'); }, fail: () => this.setState({ bad2: true }), qr: () => { up({ pay: 'qr' }); this.setState({ bad2: false }); this.go('done'); }, cod: () => { up({ pay: 'cod' }); this.setState({ bad2: false }); this.go('done'); } } };
   }
   /* Banner đầu trang, tự chuyển mỗi 7 giây cho tới khi khách chạm vào */
+  /* Banner trượt ngang như hadalabo.com.vn: 5 giây một lần, mỗi lần trượt 1,5 giây (thời gian trượt nằm ở .camp-s trong layout.css) */
   camp() {
-    const s = this.state, [f, id, , alt] = CAMP[s.cp], p = this.card(id), pick = (i) => { this.still = true; clearInterval(this.ct); this.setState({ cp: i }); };
-    if (!this.ct && !this.still && !matchMedia('(prefers-reduced-motion: reduce)').matches) this.ct = setInterval(() => { const q = this.state, el = document.querySelector('.camp'); if (q.pg || q.view || q.dr || q.ch || document.hidden || scrollY > 500 || !el || el.matches(':hover') || el.contains(document.activeElement)) return; const n = (q.cp + 1) % CAMP.length, im = new Image(); im.onload = () => this.setState({ cp: n }); im.src = 'images/banner/' + CAMP[n][0] + (innerWidth < 721 ? '-m' : '') + '.webp'; }, 7000);
-    return { pc: 'images/banner/' + f + '.webp', mob: 'images/banner/' + f + '-m.webp', alt, name: p.name, priceT: p.priceT, sub: p.size, open: p.open, tabs: CAMP.map(([, i, t], n) => ({ ...this.card(i), t, on: n === s.cp, go: () => { pick(n); this.track('select_promotion', { name: t }); } })) };
+    const s = this.state, n = CAMP.length, [, id, , alt] = CAMP[s.cp], p = this.card(id), url = (i, m) => 'images/banner/' + CAMP[i][0] + (m ? '-m' : '') + '.webp', seen = this.seen = this.seen || {};
+    seen[s.cp] = 1;
+    const to = (i, dir) => { const q = this.state; if (i === q.cp || this.busy) return; const im = new Image(), run = () => { if (this.busy || i === this.state.cp) return; this.busy = true; setTimeout(() => { this.busy = false; }, 1500); this.el = 0; seen[i] = 1; this.setState((x) => ({ cp: i, cw: x.cp, cd: dir || (i > x.cp ? 1 : -1) })); }; im.onload = run; im.src = url(i, innerWidth < 721); };
+    const pick = (i, dir) => { this.el = 0; to(i, dir); }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Tự chuyển liên tục. Chỉ tạm đếm khi khách đang ở nút tròn, đang mở khung khác, đã cuộn qua hoặc ẩn trang */
+    if (!this.ct && !calm) this.ct = setInterval(() => { const q = this.state, el = document.querySelector('.camp-tabs'); if (q.pg || q.view || q.dr || q.ch || document.hidden || !el || document.querySelector('.camp-pic').getBoundingClientRect().bottom < 80 || (matchMedia('(hover: hover)').matches && el.matches(':hover')) || el.querySelector(':focus-visible')) return; this.el = (this.el || 0) + 250; if (this.el >= 5000) to((q.cp + 1) % n, 1); }, 250);
+    return { alt, name: p.name, priceT: p.priceT, sub: p.size, open: () => { if (this.swiped) { this.swiped = false; return; } p.open(); },
+      t0: (e) => { this.tx = e.changedTouches[0].clientX; this.swiped = false; }, t1: (e) => { const d = e.changedTouches[0].clientX - this.tx; if (Math.abs(d) < 45) return; this.swiped = true; setTimeout(() => { this.swiped = false; }, 400); pick((s.cp + (d < 0 ? 1 : n - 1)) % n, d < 0 ? 1 : -1); },
+      slides: CAMP.map((c, i) => ({ pc: seen[i] ? url(i) : NOPIC, mob: seen[i] ? url(i, 1) : NOPIC, bg: seen[i] ? 'url(' + url(i, 1) + ')' : 'none', o: i === s.cp ? 1 : 0, cls: 'camp-s' + (i === s.cp ? (s.cw == null ? ' on' : s.cd > 0 ? ' on in' : ' on in-r') : i === s.cw ? (s.cd > 0 ? ' out' : ' out-r') : '') })),
+      tabs: CAMP.map(([, i, t], n) => ({ ...this.card(i), t, bar: 'camp-t' + (n === s.cp && !calm ? ' run' : ''), on: n === s.cp, go: () => { pick(n); this.track('select_promotion', { name: t }); } })) };
   }
   video(p) {
     const v = VID[p.id]; if (!v) return { on: false }; const live = this.state.vid === p.id;
@@ -408,7 +417,7 @@ class Store extends View {
   /* Bốn tab Hiệu quả, Thành phần, Cách dùng, Đánh giá, đều mở ngay trong khung. Dữ liệu ở js/info.js, đánh giá ở js/products.js */
   info(p) {
     const s = this.state, d = INFO[p.id], T = [['Hiệu quả', 'diu', d.e], ['Thành phần', 'phantu', d.i], ['Cách dùng', 'thoa', d.u]].filter((x) => x[2].length).concat([['Đánh giá', 'sao', []]]), n = Math.max(0, T.findIndex((x) => p.id + x[0] === s.tab)), L = T[n], k = L[0], isRv = k === 'Đánh giá'; let b = 0;
-    const need = ROUTE[p.need] ? p.need : TAG[p.id] || 'am', ban = { 'nd-spre': 'shiro', 'rm-spre': 'ruamat', 'rm-pre': 'ruamat', 'rm-lpre': 'ruamat', 'nd-pre': 'premium', 'kem-mat': 'premium', uv: 'giot' }[p.id] || { am: p.step < 2 ? 'muahe' : 'giot', sang: 'trang', mun: 'mun', lao: 'aging' }[need], c = CAMP.find((x) => x[0] === ban);
+    const need = ROUTE[p.need] ? p.need : TAG[p.id] || 'am', ban = { 'nd-spre': 'shiro', 'rm-spre': 'ruamat', 'rm-pre': 'ruamat', 'rm-lpre': 'ruamat', 'nd-pre': 'premium', 'kem-mat': 'premium', uv: 'giot' }[p.id] || { am: p.step < 2 ? 'muahe' : 'giot', sang: 'trang', mun: 'mun', lao: 'aging2' }[need], c = CAMP.find((x) => x[0] === ban);
     return { tabs: T.map(([t, y], i) => ({ t, sy: '#sy-' + y, on: String(i === n), go: () => { this.setState({ tab: p.id + t }); this.track('view_info', { tab: t }); } })), isRv, isInfo: !isRv, oilTab: k === 'Hiệu quả' && OILT(p).startsWith('Hãng'),
       info: L[2].map((x) => { const y = k === 'Thành phần', u = k === 'Cách dùng', o = y ? x[1].split('|') : ['']; return { isSy: !!x[0], isOrb: !x[0], sy: '#sy-' + x[0], cls: x[0] ? 'sybox' : 'orb orb-' + need, o1: o[0], o2: o[1] || '', fit: o[0].length > 5 ? 'orb-s' : '', t: u ? (x[2] ? 'Bước ' + ++b : 'Ghi nhớ') : y ? x[2] : x[1], p: y ? x[3] : u ? x[1] : x[2] }; }),
       infoNote: k === 'Cách dùng' ? 'Hướng dẫn của hãng. Thử trên vùng da nhỏ trước, ngưng dùng nếu da đỏ hoặc rát.' : 'Theo công bố của hãng trên hadalabo.com.vn. Hiệu quả tùy cơ địa mỗi người.',
