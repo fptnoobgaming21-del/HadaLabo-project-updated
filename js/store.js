@@ -166,6 +166,7 @@ class Store extends View {
   head() {
     const s = this.state; document.title = (s.pg ? TITLES[s.pg] : s.view ? D[s.view].name : 'Chọn đúng sản phẩm cho da') + ' | Hada Labo';
     document.documentElement.style.overflow = s.dr || s.sr ? 'hidden' : ''; const at = s.pg + '|' + (s.view || ''); if (this.at !== undefined && at !== this.at && !this.held) { const e = document.getElementById('app'); e.classList.remove('rise'); void e.offsetWidth; e.classList.add('rise'); } this.at = at; if (s.dr && !this.wasDr) { this.ret = document.activeElement; const x = document.getElementById('dr-x'); if (x) x.focus(); } if (!s.dr && this.wasDr && this.ret && this.ret.isConnected) this.ret.focus({ preventScroll: true }); this.wasDr = s.dr;
+    if ((s.view || '') !== (this.wasView || '')) { this.wasView = s.view; if (s.view) this.track('view_item', { id: s.view }); }
     if (s.reb && s.reb !== this.wasReb) { this.wasReb = s.reb; this.track('reminder_return', { id: s.reb }); }
     TOUCH.sync(); const tt = this.totals(), full = tt.sub > 0 && tt.sub - tt.off >= FREE, bn = s.pg === 'build' ? new Set(BROW.map(([k]) => s.bp[k]).filter(Boolean)).size >= 3 : null;
     if (full && this.wasFull === false) setTimeout(() => this.splash(['#gio .drop', '.drawer .drop', '.panel .drop']), this.flown > Date.now() ? this.flown - Date.now() + 350 : 350); this.wasFull = full;
@@ -189,7 +190,7 @@ class Store extends View {
     const mk = { kho: 0, dau: 1, mun: 2 }[this.state.skin]; return { ...p, mine: this.state.prof && SKIN[mk][2].includes(id), mineT: ['Hợp da khô của bạn', 'Hợp da dầu của bạn', 'Hợp da mụn, nhạy cảm của bạn'][mk], yes: !!p.price, p1: p.points[0].split(', bản nâng')[0], starT: p.rv ? '★ ' + this.avg(p.rv) : 'Chưa có đánh giá', starN: p.rv ? '(' + NUMV(p.rv.n) + ')' : '', stepT: STEPN[p.step] || '', sizes: [], img: p.src, img2: ((p.gal || []).find((g) => g[0] === 'k') || (p.gal || [])[0] || [])[1] || '', tint: TINT[p.need], priceT: this.money(p.price), long: p.name + ', ' + p.size,
       meta: p.size + (p.rv ? ', ' + this.avg(p.rv) + '/5 từ ' + NUMV(p.rv.n) + ' đánh giá' : ''), line: this.line(p)[0], lineC: this.line(p)[1], when: this.when(p),
       lzU: lz, no: !p.price, addL: p.price ? 'Thêm vào giỏ' : 'Chưa mở bán', addBg: p.price ? 'var(--brand)' : 'var(--ink-off)', add: () => this.add([id]),
-      open: () => { this.grab(id); this.track('view_item', { id }); this.setState({ pg: '', from: this.state.pg || (this.state.view ? this.state.from : ''), toast: '', qty: 1, view: id, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }); this.morph(id); } };
+      open: () => { this.grab(id); this.setState({ pg: '', from: this.state.pg || (this.state.view ? this.state.from : ''), toast: '', qty: 1, view: id, shot: 0, zoom: '', spin: 0, adv: -1, lid: false, tn: 0 }); this.morph(id); } };
   }
   look(on) { return { on, bg: on ? 'var(--brand)' : 'var(--white)', fg: on ? 'var(--white)' : 'var(--ink)', bd: on ? 'var(--brand)' : 'var(--field)' }; }
   opts(list, key, extra) { return list.map(([id, label]) => ({ id, label, ...this.look(this.state[key] === id), pick: () => { if (key === 'skin') SV('skin', id); if (QZ.includes(key)) this.quizStep(key); if (key === 'gap') this.remN = 0; this.setState({ [key]: id, copied: false, ...(extra || {}) }); } })); }
