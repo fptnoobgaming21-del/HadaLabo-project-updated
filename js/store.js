@@ -46,12 +46,12 @@ const CAMP = [
 ];
 /* Ảnh từng dòng: [ảnh, tỉ lệ ngang/dọc, tên, mô tả, bộ lọc nhu cầu hoặc bước, mô tả ảnh] */
 const LINES = [
-  ['l-am', 'Advanced Nourish', 'Cấp ẩm mỗi ngày cho da thiếu nước', { need: ['am'] }, 'Nước dưỡng Advanced Nourish trên bệ tròn giữa mặt nước xanh'],
-  ['l-sang', 'Perfect White', 'Chăm da xỉn màu, không đều màu', { need: ['sang'] }, 'Serum Perfect White trên bệ tròn, hai bên là khối tinh thể'],
-  ['l-mun', 'Acne Care', 'Dịu nhẹ cho da dễ nổi mụn', { need: ['mun'] }, 'Serum Acne Care trên bệ tròn, phía sau là lớp gel xanh trong'],
-  ['l-lao', 'Pro-Aging', 'Chăm da có nếp nhăn', { need: ['lao'] }, 'Serum Pro-Aging trên bệ tròn, phía sau là các vòng tròn đồng tâm'],
-  ['l-pre', 'Gokujyun Premium', 'Dưỡng ẩm sâu cho da khô nhiều', { view: 'nd-pre' }, 'Nước dưỡng Premium trên bệ tròn, phía sau là giọt tinh chất vàng'],
-  ['l-matna', 'Premium Serum Mask', '20 phút đắp mặt nạ buổi tối', { step: ['6'] }, 'Hộp mặt nạ Premium Hydrating trên bệ tròn, phía sau là các lớp vải']
+  ['l-am', 'Advanced Nourish', 'Cấp ẩm mỗi ngày cho da thiếu nước', 'Bộ 5 món, 4 loại Hyaluronic Acid', { need: ['am'] }, 'Bộ Advanced Nourish: tẩy trang, rửa mặt, nước dưỡng, serum và kem'],
+  ['l-sang', 'Perfect White', 'Chăm da xỉn màu, không đều màu', 'Bộ 5 món, 2% Tranexamic Acid', { need: ['sang'] }, 'Bộ Perfect White: tẩy trang, rửa mặt, nước dưỡng, serum và kem'],
+  ['l-mun', 'Acne Care', 'Dịu nhẹ cho da dễ nổi mụn', 'Bộ 5 món, PHA và Tranexamic Acid', { need: ['mun'] }, 'Bộ Acne Care: tẩy trang, rửa mặt, nước dưỡng, serum và gel'],
+  ['l-lao', 'Pro-Aging', 'Chăm da có nếp nhăn', 'Bộ 4 món, Retinol và 5% Niacinamide', { need: ['lao'] }, 'Bộ Pro-Aging: rửa mặt, nước dưỡng, serum và kem'],
+  ['l-pre', 'Gokujyun Premium', 'Dưỡng ẩm sâu cho da khô nhiều', 'Bộ 2 món, 7 loại Hyaluronic Acid', { view: 'nd-pre' }, 'Nước dưỡng Gokujyun Premium và sữa rửa mặt Premium'],
+  ['l-matna', 'Premium Serum Mask', '20 phút đắp mặt nạ buổi tối', '4 loại, tinh chất gấp 30 lần serum theo hãng', { step: ['6'] }, 'Bốn loại mặt nạ Premium: dưỡng ẩm, dưỡng trắng, da mụn, lão hóa']
 ];
 /* Phần chạm thử: ảnh kết cấu của món nào có kiểu cảm giác nào (xem js/touch.js) */
 const FEELS = { 'rm-pre': 'bot', 'rm-gel': 'gel', 'nd-lao': 'long', 'se-am': 'long', 'kem-am': 'kem', 'gel-mun': 'gel' };
@@ -497,7 +497,7 @@ class Store extends View {
         { title: '3. Bạn đã có món nào còn dùng?', opts: this.opts([['none', 'Chưa có'], ['rm', 'Sữa rửa mặt'], ['nd', 'Nước dưỡng, kem dưỡng'], ['se', 'Serum']], 'own') },
         { title: '4. Ngân sách của bạn?', opts: this.opts([[1, 'Dưới 350.000 ₫'], [2, 'Dưới 700.000 ₫'], [3, 'Đủ chu trình']], 'bud') }
       ],
-      res, openUv: this.card('uv').open, hero: this.heroes(), camp: this.camp(), lineArt: LINES.map(([img, t, p, w, alt]) => ({ img: 'images/scenes/' + img + '.webp', t, p, alt, go: () => { this.track('select_promotion', { name: t }); if (w.view) this.card(w.view).open(); else { this.setState((q) => ({ more: false, fs: { ...q.fs, need: [], step: [], ...w } })); this.go('shop'); } } })),
+      res, openUv: this.card('uv').open, hero: this.heroes(), camp: this.camp(), lineArt: LINES.map(([img, t, p, f, w, alt]) => ({ img: 'images/scenes/' + img + '.webp', t, f, p, alt, go: () => { this.track('select_promotion', { name: t }); if (w.view) this.card(w.view).open(); else { this.setState((q) => ({ more: false, fs: { ...q.fs, need: [], step: [], ...w } })); this.go('shop'); } } })),
       moods: MOODS.map(([t], i) => ({ t, sy: '#sy-' + ['khokhao', 'xin', 'mun', 'nhan', 'batdau'][i], on: i === s.md, pick: () => { this.setState({ md: i }); this.track('select_mood', { mood: MOODS[i][1] }); } })), mood: this.mood(), ch: this.chat(),
       shead: (() => { const k = s.fs.need.length === 1 ? s.fs.need[0] : '', x = HEADS[k] || HEADS['']; return { t: x[0], p: x[1], img: 'images/scenes/' + x[2] + '.webp', bg: x[3] }; })(),
       quick: [['', 'Tất cả'], ['am', 'Thiếu ẩm'], ['sang', 'Thâm, xỉn màu'], ['mun', 'Mụn'], ['lao', 'Nếp nhăn']].map(([k, t]) => ({ t, sy: '#sy-' + ({ am: 'am', sang: 'sang', mun: 'mun', lao: 'chac' }[k] || 'gop'), on: k ? s.fs.need.length === 1 && s.fs.need[0] === k : !s.fs.need.length, go: () => this.setState({ more: false, fs: { ...s.fs, need: k ? [k] : [] } }) })), tops: TOPS.map((i) => this.card(i)), goAll: () => this.jump('all', {}),
