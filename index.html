@@ -100,7 +100,7 @@
 <section class="section-top">
 <h2 class="section-title br">Mỗi dòng một câu chuyện</h2>
 <div class="lines">
-<x-each list="lineArt" as="c"><button class="linec" type="button" onClick="{{ c.go }}" data-style="width: {{ c.w }}"><span class="linec-i" data-style="aspect-ratio: {{ c.r }}"><img src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy"></span><span class="linec-t">{{ c.t }}</span><span class="linec-p">{{ c.p }}</span></button></x-each>
+<x-each list="lineArt" as="c"><button class="linec" type="button" onClick="{{ c.go }}"><span class="linec-i"><img src="{{ c.img }}" alt="{{ c.alt }}" width="1040" height="1300" loading="lazy"></span><span class="linec-t">{{ c.t }}</span><span class="linec-p">{{ c.p }}</span><span class="linec-g">Khám phá</span></button></x-each>
 </div>
 </section>
 
@@ -146,7 +146,7 @@
 <!-- ================= TRANG TÌM THEO DA ================= -->
 <x-if test="pFind">
 <div>
-<div class="shead"><img src="images/scenes/need-tay.jpg" alt=""><div class="shead-in"><h1 class="shead-h">Da bạn cần gì?</h1><p class="shead-p">Bốn câu hỏi, ra ngay chu trình hợp và lý do chọn từng món.</p></div></div>
+<div class="shead"><img src="images/scenes/h-matna.webp" alt=""><div class="shead-in"><h1 class="shead-h">Da bạn cần gì?</h1><p class="shead-p">Bốn câu hỏi, ra ngay chu trình hợp và lý do chọn từng món.</p></div></div>
 <section class="section" id="tim">
 <div style="display: flex; flex-wrap: wrap; gap: 40px 64px">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
@@ -201,7 +201,7 @@
 <!-- ================= TRANG GHÉP CHU TRÌNH ================= -->
 <x-if test="pBuild">
 <div>
-<div class="shead"><img src="images/scenes/hero-am.jpg" alt=""><div class="shead-in"><h1 class="shead-h">Tự ghép chu trình</h1><p class="shead-p">Mỗi bước một món. Đủ ba bước là đầy giọt, cả đơn giảm 20%.</p></div></div>
+<div class="shead"><img src="images/scenes/h-all.webp" alt=""><div class="shead-in"><h1 class="shead-h">Tự ghép chu trình</h1><p class="shead-p">Mỗi bước một món. Đủ ba bước là đầy giọt, cả đơn giảm 20%.</p></div></div>
 <div class="page">
 <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{ preg.on }}" onChange="{{ preg.set }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--brand)"><span>Tôi đang mang thai hoặc cho con bú. Bỏ các món có Retinol.</span></label>
 <div class="duo" style="margin-top: 28px"><div style="display: flex; flex-direction: column; gap: 30px">
@@ -227,7 +227,7 @@
 <!-- ================= TRANG HƯỚNG DẪN ================= -->
 <x-if test="pLearn">
 <div>
-<div class="shead"><img src="images/scenes/need-sang.jpg" alt=""><div class="shead-in"><h1 class="shead-h">Hướng dẫn chăm da</h1><p class="shead-p">Ba bước cho từng loại da, và cách đọc thành phần trước khi mua.</p></div></div>
+<div class="shead"><img src="images/scenes/h-sang.webp" alt=""><div class="shead-in"><h1 class="shead-h">Hướng dẫn chăm da</h1><p class="shead-p">Ba bước cho từng loại da, và cách đọc thành phần trước khi mua.</p></div></div>
 <section class="section-first" style="padding-top: 28px">
 <div role="group" aria-label="Chọn bài" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px"><x-each list="gds" as="g"><button type="button" onClick="{{ g.open }}" aria-pressed="{{ g.on }}" style="font: inherit; font-size: 15px; font-weight: 500; min-height: 46px; padding: 0 18px; border-radius: 999px; cursor: pointer" data-style="border: 1.5px solid {{ g.bd }}; background: {{ g.bg }}; color: {{ g.fg }}">{{ g.k }}</button></x-each></div>
 <div class="duo"><div>

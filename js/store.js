@@ -46,12 +46,12 @@ const CAMP = [
 ];
 /* Ảnh từng dòng: [ảnh, tỉ lệ ngang/dọc, tên, mô tả, bộ lọc nhu cầu hoặc bước, mô tả ảnh] */
 const LINES = [
-  ['d-am', 0.831, 'Advanced Nourish', 'Da thiếu ẩm', { need: ['am'] }, 'Chai nước dưỡng Advanced Nourish trên nền xanh có vệt nước'],
-  ['d-trang', 1.202, 'Perfect White', 'Da thâm, xỉn màu', { need: ['sang'] }, 'Serum Perfect White giữa vòng tinh chất'],
-  ['d-mun', 0.8, 'Acne Care', 'Da mụn, nhạy cảm', { need: ['mun'] }, 'Chu trình năm bước Acne Care'],
-  ['d-aging', 1.138, 'Pro-Aging', 'Da có nếp nhăn', { need: ['lao'] }, 'Bốn món Pro-Aging trên bàn cờ đỏ'],
-  ['d-premium', 0.8, 'Gokujyun Premium', 'Da khô nhiều', { view: 'nd-pre' }, 'Nước dưỡng Premium vàng'],
-  ['d-matna', 1.202, 'Premium Serum Mask', 'Đắp 20 phút buổi tối', { step: ['6'] }, 'Mặt nạ tinh chất gấp 30 lần serum']
+  ['l-am', 'Advanced Nourish', 'Cấp ẩm mỗi ngày cho da thiếu nước', { need: ['am'] }, 'Nước dưỡng Advanced Nourish trên bệ tròn giữa mặt nước xanh'],
+  ['l-sang', 'Perfect White', 'Chăm da xỉn màu, không đều màu', { need: ['sang'] }, 'Serum Perfect White trên bệ tròn, hai bên là khối tinh thể'],
+  ['l-mun', 'Acne Care', 'Dịu nhẹ cho da dễ nổi mụn', { need: ['mun'] }, 'Serum Acne Care trên bệ tròn, phía sau là lớp gel xanh trong'],
+  ['l-lao', 'Pro-Aging', 'Chăm da có nếp nhăn', { need: ['lao'] }, 'Serum Pro-Aging trên bệ tròn, phía sau là các vòng tròn đồng tâm'],
+  ['l-pre', 'Gokujyun Premium', 'Dưỡng ẩm sâu cho da khô nhiều', { view: 'nd-pre' }, 'Nước dưỡng Premium trên bệ tròn, phía sau là giọt tinh chất vàng'],
+  ['l-matna', 'Premium Serum Mask', '20 phút đắp mặt nạ buổi tối', { step: ['6'] }, 'Hộp mặt nạ Premium Hydrating trên bệ tròn, phía sau là các lớp vải']
 ];
 /* Phần chạm thử: ảnh kết cấu của món nào có kiểu cảm giác nào (xem js/touch.js) */
 const FEELS = { 'rm-pre': 'bot', 'rm-gel': 'gel', 'nd-lao': 'long', 'se-am': 'long', 'kem-am': 'kem', 'gel-mun': 'gel' };
@@ -61,7 +61,7 @@ const FEELT = {
   bot: ['Chạm thử lớp bọt', 'Quệt tay lên ảnh. Bọt mịn xẹp theo ngón tay rồi phồng lên chậm.'],
   long: ['Chạm thử độ lỏng', 'Chạm vào ảnh. Dung dịch loãng nên gợn sóng và tan ra rất nhanh.']
 };
-const HEADS = { '': ['Tất cả sản phẩm', '47 món, lọc theo da của bạn.', 'hero-am', '#d2eafb'], am: ['Cho da thiếu ẩm', 'Nhiều loại Hyaluronic Acid, dùng hằng ngày.', 'need-am', '#d0e8fa'], sang: ['Cho da thâm, xỉn màu', 'Tranexamic Acid, vitamin C và E.', 'need-sang', '#dfe6fc'], mun: ['Cho da mụn, nhạy cảm', 'Làm dịu và dưỡng ẩm cho da dễ nổi mụn.', 'need-mun', '#dbf2eb'], lao: ['Cho da có nếp nhăn', 'Retinol, Niacinamide và Ceramide.', 'need-lao', '#fce4df'] };
+const HEADS = { '': ['Tất cả sản phẩm', '47 món, lọc theo da của bạn.', 'h-all', '#d2eafb'], am: ['Cho da thiếu ẩm', 'Nhiều loại Hyaluronic Acid, dùng hằng ngày.', 'h-am', '#d0e8fa'], sang: ['Cho da thâm, xỉn màu', 'Tranexamic Acid, vitamin C và E.', 'h-sang', '#dfe6fc'], mun: ['Cho da mụn, nhạy cảm', 'Làm dịu và dưỡng ẩm cho da dễ nổi mụn.', 'h-mun', '#dbf2eb'], lao: ['Cho da có nếp nhăn', 'Retinol, Niacinamide và Ceramide.', 'h-lao', '#fce4df'] };
 const ROUTES = { find: 'tim-theo-da', shop: 'san-pham', build: 'ghep-chu-trinh', learn: 'huong-dan', cart: 'gio-hang', pay: 'dat-hang', gate: 'thanh-toan', done: 'cam-on', track: 'don-cua-toi', admin: 'quan-ly' };
 const TITLES = { find: 'Tìm theo da', shop: 'Sản phẩm', build: 'Ghép chu trình', learn: 'Hướng dẫn', cart: 'Giỏ hàng', pay: 'Đặt hàng', gate: 'Thanh toán', done: 'Cảm ơn bạn', track: 'Đơn của tôi', admin: 'Quản lý đơn' };
 const STS = ['Chờ xác nhận', 'Đã đóng gói', 'Đang giao', 'Đã giao'];
@@ -497,9 +497,9 @@ class Store extends View {
         { title: '3. Bạn đã có món nào còn dùng?', opts: this.opts([['none', 'Chưa có'], ['rm', 'Sữa rửa mặt'], ['nd', 'Nước dưỡng, kem dưỡng'], ['se', 'Serum']], 'own') },
         { title: '4. Ngân sách của bạn?', opts: this.opts([[1, 'Dưới 350.000 ₫'], [2, 'Dưới 700.000 ₫'], [3, 'Đủ chu trình']], 'bud') }
       ],
-      res, openUv: this.card('uv').open, hero: this.heroes(), camp: this.camp(), lineArt: LINES.map(([img, r, t, p, w, alt], i) => ({ w: 'calc((100% - 32.5px) * ' + (r / LINES.slice(i < 3 ? 0 : 3, i < 3 ? 3 : 6).reduce((a, x) => a + x[1], 0)).toFixed(4) + ')', img: 'images/banner/' + img + '.webp', r, t, p, alt, go: () => { this.track('select_promotion', { name: t }); if (w.view) this.card(w.view).open(); else { this.setState((q) => ({ more: false, fs: { ...q.fs, need: [], step: [], ...w } })); this.go('shop'); } } })),
+      res, openUv: this.card('uv').open, hero: this.heroes(), camp: this.camp(), lineArt: LINES.map(([img, t, p, w, alt]) => ({ img: 'images/scenes/' + img + '.webp', t, p, alt, go: () => { this.track('select_promotion', { name: t }); if (w.view) this.card(w.view).open(); else { this.setState((q) => ({ more: false, fs: { ...q.fs, need: [], step: [], ...w } })); this.go('shop'); } } })),
       moods: MOODS.map(([t], i) => ({ t, sy: '#sy-' + ['khokhao', 'xin', 'mun', 'nhan', 'batdau'][i], on: i === s.md, pick: () => { this.setState({ md: i }); this.track('select_mood', { mood: MOODS[i][1] }); } })), mood: this.mood(), ch: this.chat(),
-      shead: (() => { const k = s.fs.need.length === 1 ? s.fs.need[0] : '', x = HEADS[k] || HEADS['']; return { t: x[0], p: x[1], img: 'images/scenes/' + x[2] + '.jpg', bg: x[3] }; })(),
+      shead: (() => { const k = s.fs.need.length === 1 ? s.fs.need[0] : '', x = HEADS[k] || HEADS['']; return { t: x[0], p: x[1], img: 'images/scenes/' + x[2] + '.webp', bg: x[3] }; })(),
       quick: [['', 'Tất cả'], ['am', 'Thiếu ẩm'], ['sang', 'Thâm, xỉn màu'], ['mun', 'Mụn'], ['lao', 'Nếp nhăn']].map(([k, t]) => ({ t, sy: '#sy-' + ({ am: 'am', sang: 'sang', mun: 'mun', lao: 'chac' }[k] || 'gop'), on: k ? s.fs.need.length === 1 && s.fs.need[0] === k : !s.fs.need.length, go: () => this.setState({ more: false, fs: { ...s.fs, need: k ? [k] : [] } }) })), tops: TOPS.map((i) => this.card(i)), goAll: () => this.jump('all', {}),
       goQuiz: () => this.go('find'), heroQuiz: () => { this.track('quiz_cta', { from: 'hero' }); this.go('find'); }, goRem: () => { const o = s.ord[0], id = o && o.items[0] && o.items[0][0]; if (id) this.setState({ rid: id }); this.go('track'); this.top('mua-lai'); }, pFind: s.pg === 'find', sr: this.finder(), pBuild: s.pg === 'build', goBuild: () => this.go('build'), bd: this.builder(), preg: { on: s.preg, set: () => this.setState({ preg: !s.preg }) }, pShop: s.pg === 'shop', pLearn: s.pg === 'learn',
       nav: [['shop', 'Sản phẩm', () => this.jump('all', {})], ['find', 'Tìm theo da', () => this.go('find')], ['build', 'Ghép chu trình', () => this.go('build')], ['learn', 'Hướng dẫn', () => this.go('learn')], ['track', 'Đơn của tôi', () => this.go('track')]].map(([k, t, go]) => ({ t, go, on: !!k && s.pg === k ? 'page' : 'false', w: k && s.pg === k ? 700 : 500 })),
